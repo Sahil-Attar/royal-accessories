@@ -126,41 +126,32 @@
    ========================================================================== */
 .hero-section.hero-banner-scent {
   position: relative;
-  background-color: #1e3a5f;
-  background-image: 
-    linear-gradient(90deg, 
-      rgba(22, 45, 74, 0.96) 0%, 
-      rgba(30, 58, 95, 0.88) 35%, 
-      rgba(30, 58, 95, 0.55) 55%, 
-      rgba(30, 58, 95, 0.20) 75%, 
-      rgba(22, 45, 74, 0.25) 100%),
-    url('../images/scent-aura-panoramic-hero.jpg');
-  background-size: cover;
-  background-position: right center;
-  background-repeat: no-repeat;
+  background-color: #f7f3eb;
+  background-image: radial-gradient(circle at 85% 20%, rgba(200, 169, 107, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 10% 80%, rgba(30, 58, 95, 0.05) 0%, transparent 50%);
   min-height: 480px;
   display: flex;
   align-items: center;
-  padding: 68px 0 60px;
+  padding: 56px 0 64px;
   overflow: hidden;
-  border-bottom: 1px solid rgba(200, 169, 107, 0.25);
+  border-bottom: 1px solid #ebe4d6;
 }
 
 .hero-section.hero-banner-scent::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 82% 52%, rgba(200, 169, 107, 0.1) 0%, transparent 65%);
-  pointer-events: none;
+  display: none;
 }
 
 .hero-section.hero-banner-scent .hero-container {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1320px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
 }
 
 .hero-section.hero-banner-scent .hero-text-content {
@@ -168,11 +159,90 @@
 }
 
 .hero-section.hero-banner-scent .hero-subtitle-eyebrow {
-  color: #D6B265;
+  display: inline-block;
+  color: #1e3a5f;
+  background: rgba(200, 169, 107, 0.16);
+  border: 1px solid rgba(200, 169, 107, 0.45);
+  padding: 6px 14px;
+  border-radius: 9999px;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero-section.hero-banner-scent .hero-title {
+  color: #1e3a5f;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
   font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 18px;
+}
+
+.hero-section.hero-banner-scent .hero-description {
+  color: rgba(34, 34, 34, 0.78);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+
+.hero-section.hero-banner-scent .btn-banner-gold {
+  background-color: #1e3a5f;
+  color: #f7f3eb;
+  border: 1px solid #1e3a5f;
+}
+
+.hero-section.hero-banner-scent .btn-banner-gold:hover {
+  background-color: #162d4a;
+  color: #ffffff;
+}
+
+.hero-section.hero-banner-scent .btn-banner-outline {
+  background-color: transparent;
+  color: #1e3a5f;
+  border: 1.5px solid rgba(30, 58, 95, 0.35);
+}
+
+.hero-section.hero-banner-scent .btn-banner-outline:hover {
+  background-color: rgba(30, 58, 95, 0.06);
+  border-color: #1e3a5f;
+}
+
+.hero-section.hero-banner-scent .banner-badges-row .hero-badge-icon {
+  color: #c8a96b;
+}
+
+.hero-section.hero-banner-scent .banner-badges-row .hero-badge-title {
+  color: #222222;
+}
+
+.hero-visual-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 169, 107, 0.35);
+  box-shadow: 0 20px 45px rgba(30, 58, 95, 0.14);
+  background: #ffffff;
+  aspect-ratio: 4 / 3;
+}
+
+.hero-visual-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 991px) {
+  .hero-section.hero-banner-scent .hero-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
   text-transform: uppercase;
   margin-bottom: 14px;
   display: inline-block;
