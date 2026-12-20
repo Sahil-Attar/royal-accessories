@@ -5,1020 +5,467 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Scent Aura X — Premium Attar Collection. Pure Fragrance, Lasting Impression. Discover alcohol-free artisanal attars crafted for every mood." />
-  <title>Scent Aura X | Pure Fragrance, Lasting Impression</title>
-
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/premium.css">
+    content="ROYAL Mobile Accessories — Mobile covers, TWS earbuds, ear bands, smart watches, and fast chargers. Honest prices, cash on delivery, order on WhatsApp." />
+  <title>ROYAL Mobile Accessories | Covers, Earbuds, Watches &amp; Chargers</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/royal-logo.jpg">
+  <link rel="stylesheet" href="assets/css/home-reference.css">
 </head>
 
-<body>
+<body class="rm-home">
+
   <!-- ==========================================
-       SECTION 1: HEADER AND NAVIGATION
+       HEADER (Dark 2-Row Bar)
        ========================================== -->
-  <header class="site-header">
-    <div class="header-container">
-      <!-- Logo / Brand Wordmark -->
-      <a href="index.html" class="brand-wrapper" aria-label="Scent Aura X Home">
-        <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="brand-logo-img" />
-        <div class="brand-text-block">
-          <span class="brand-title">ROYAL</span>
-          <span class="brand-tagline">MOBILE ACCESSORIES</span>
-        </div>
-      </a>
-
-      <!-- Center Desktop Links -->
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="shop.html">Shop</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-
-      <!-- Right Header Actions (Cart, Mobile Toggle) -->
-      <div class="header-actions">
-        <!-- Cart with Live Count Badge -->
-        <a href="cart.html" class="header-icon-btn position-relative" aria-label="Shopping Cart">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          <span id="cart-count-badge" class="cart-counter">0</span>
+  <header class="rm-header">
+    <div class="rm-container">
+      <!-- Row 1: Brand, Search, Actions -->
+      <div class="rm-header-top">
+        <a href="index.html" class="rm-brand" aria-label="Royal Mobile Accessories Home">
+          <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="rm-brand-logo" />
+          <div class="rm-brand-text">
+            <span class="rm-brand-name">ROYAL</span>
+            <span class="rm-brand-sub">Mobile Accessories</span>
+          </div>
         </a>
 
-        <!-- Mobile Navigation Menu Toggle -->
-        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle-btn"
-          aria-label="Open mobile navigation menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+        <div class="rm-search-wrap">
+          <svg class="rm-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-        </button>
+          <input type="search" id="rm-search-input" class="rm-search-input"
+            placeholder="Search covers, earbuds, chargers" aria-label="Search accessories" />
+        </div>
+
+        <div class="rm-header-actions">
+          <a href="tel:+918329737521" class="rm-phone-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>+918329737521</span>
+          </a>
+
+          <a href="https://wa.me/918329737521?text=Hi%20ROYAL%20Mobile%20Accessories%2C%20I%20want%20to%20place%20an%20order."
+            target="_blank" rel="noopener" class="rm-wa-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Order on WhatsApp</span>
+          </a>
+
+          <a href="cart.html" class="rm-cart-link" aria-label="Shopping Cart">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span id="cart-count-badge" class="rm-cart-badge">0</span>
+          </a>
+        </div>
       </div>
+
+      <!-- Row 2: Category Pill Bar -->
+      <nav class="rm-cat-bar" aria-label="Product categories">
+        <button type="button" class="rm-pill active" data-cat="all">All products</button>
+        <button type="button" class="rm-pill" data-cat="covers">Covers</button>
+        <button type="button" class="rm-pill" data-cat="earbuds">Earbuds</button>
+        <button type="button" class="rm-pill" data-cat="earbands">Ear Bands</button>
+        <button type="button" class="rm-pill" data-cat="watches">Watches</button>
+        <button type="button" class="rm-pill" data-cat="chargers">Chargers</button>
+      </nav>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-    <div class="mobile-nav-panel">
-      <div class="mobile-nav-header">
-        <div class="d-flex align-items-center gap-2">
-          <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="brand-logo-img" />
-          <span class="brand-title" style="font-size: 1.05rem;">SCENT AURA X</span>
+  <main>
+    <!-- ==========================================
+         HERO CAROUSEL CARD
+         ========================================== -->
+    <section class="rm-hero-section">
+      <div class="rm-container">
+        <div class="rm-hero-card">
+          <div class="rm-hero-left">
+            <div id="hero-eyebrow" class="rm-hero-eyebrow">SMARTWATCH DAYS</div>
+            <h1 id="hero-title" class="rm-hero-title">AMOLED watches<br>from <span class="rm-gold-text">₹1,899</span><br>this week</h1>
+            <div class="rm-hero-arrows">
+              <button type="button" class="rm-arrow-btn" id="hero-prev" aria-label="Previous slide">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button type="button" class="rm-arrow-btn" id="hero-next" aria-label="Next slide">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="rm-hero-right">
+            <img id="hero-image" src="assets/images/hero-smartwatch.jpg" alt="AMOLED Smart Watch" />
+            <div class="rm-hero-dots" id="hero-dots">
+              <button type="button" class="rm-hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+              <button type="button" class="rm-hero-dot" data-slide="1" aria-label="Slide 2"></button>
+              <button type="button" class="rm-hero-dot" data-slide="2" aria-label="Slide 3"></button>
+            </div>
+          </div>
         </div>
-        <button type="button" class="mobile-nav-close" id="mobile-nav-close-btn"
-          aria-label="Close navigation menu">&times;</button>
       </div>
-      <ul class="mobile-nav-list">
-        <li><a href="index.html" class="active"><span>Home</span> &rarr;</a></li>
-        <li><a href="shop.html"><span>Shop</span> &rarr;</a></li>
-        <li><a href="about.html"><span>About</span> &rarr;</a></li>
-        <li><a href="contact.html"><span>Contact</span> &rarr;</a></li>
-      </ul>
-      <div class="mt-auto pt-4 border-top border-secondary">
-        <a href="cart.html" class="btn btn-sm w-100 py-2 rounded-pill fw-bold"
-          style="background: var(--gold-accent); color: var(--primary-dark);">
-          View Cart (<span class="mobile-drawer-cart-count">0</span>)
+    </section>
+
+    <!-- ==========================================
+         SHOP BY CATEGORY (5-Column Grid)
+         ========================================== -->
+    <section class="rm-section">
+      <div class="rm-container">
+        <div class="rm-section-head">
+          <h2 class="rm-section-title">Shop by category</h2>
+          <span class="rm-section-meta">TOP BRANDS &middot; LATEST TRENDS</span>
+        </div>
+
+        <div class="rm-cat-grid">
+          <a href="#all-accessories" class="rm-cat-card" style="background-color: #1a1a1a;" data-filter-cat="covers">
+            <div class="rm-cat-top">
+              <div class="rm-cat-price">Under ₹999</div>
+              <div class="rm-cat-name">Mobile Covers</div>
+              <div class="rm-cat-eyebrow">TOP BRANDS &middot; LATEST TRENDS</div>
+            </div>
+            <div class="rm-cat-img-wrap">
+              <img src="assets/images/cat-covers.jpg" alt="Mobile Covers" />
+            </div>
+            <div class="rm-cat-foot">&#9432; 5% cashback on UPI payments</div>
+          </a>
+
+          <a href="#all-accessories" class="rm-cat-card" style="background-color: #7c5c1e;" data-filter-cat="earbuds">
+            <div class="rm-cat-top">
+              <div class="rm-cat-price">Under ₹1,499</div>
+              <div class="rm-cat-name">Earbuds</div>
+              <div class="rm-cat-eyebrow">TOP BRANDS &middot; LATEST TRENDS</div>
+            </div>
+            <div class="rm-cat-img-wrap">
+              <img src="assets/images/cat-earbuds.jpg" alt="Wireless Earbuds" />
+            </div>
+            <div class="rm-cat-foot">&#9432; 5% cashback on UPI payments</div>
+          </a>
+
+          <a href="#all-accessories" class="rm-cat-card" style="background-color: #5c3317;" data-filter-cat="earbands">
+            <div class="rm-cat-top">
+              <div class="rm-cat-price">Under ₹999</div>
+              <div class="rm-cat-name">Ear Bands</div>
+              <div class="rm-cat-eyebrow">TOP BRANDS &middot; LATEST TRENDS</div>
+            </div>
+            <div class="rm-cat-img-wrap">
+              <img src="assets/images/cat-earbands.jpg" alt="Ear Bands" />
+            </div>
+            <div class="rm-cat-foot">&#9432; 5% cashback on UPI payments</div>
+          </a>
+
+          <a href="#all-accessories" class="rm-cat-card" style="background-color: #1f2937;" data-filter-cat="watches">
+            <div class="rm-cat-top">
+              <div class="rm-cat-price">Under ₹1,999</div>
+              <div class="rm-cat-name">Smart Watches</div>
+              <div class="rm-cat-eyebrow">TOP BRANDS &middot; LATEST TRENDS</div>
+            </div>
+            <div class="rm-cat-img-wrap">
+              <img src="assets/images/hero-smartwatch.jpg" alt="Smart Watches" />
+            </div>
+            <div class="rm-cat-foot">&#9432; 5% cashback on UPI payments</div>
+          </a>
+
+          <a href="#all-accessories" class="rm-cat-card" style="background-color: #6b552b;" data-filter-cat="chargers">
+            <div class="rm-cat-top">
+              <div class="rm-cat-price">Under ₹1,299</div>
+              <div class="rm-cat-name">Chargers</div>
+              <div class="rm-cat-eyebrow">TOP BRANDS &middot; LATEST TRENDS</div>
+            </div>
+            <div class="rm-cat-img-wrap">
+              <img src="assets/images/cat-chargers.jpg" alt="Fast Chargers" />
+            </div>
+            <div class="rm-cat-foot">&#9432; 5% cashback on UPI payments</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         DEALS OF THE DAY (4-Column Grid)
+         ========================================== -->
+    <section class="rm-section">
+      <div class="rm-container">
+        <div class="rm-section-head">
+          <div>
+            <h2 class="rm-section-title">Deals of the day</h2>
+            <p class="rm-section-sub">Mid-range picks with the biggest savings today</p>
+          </div>
+          <a href="#all-accessories" class="rm-view-all">View all</a>
+        </div>
+        <div class="rm-grid-4" id="deals-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TRUST STRIP (3-Column)
+         ========================================== -->
+    <section class="rm-section" style="padding-top: 4px; padding-bottom: 24px;">
+      <div class="rm-container">
+        <div class="rm-trust-grid">
+          <div class="rm-trust-card">
+            <svg class="rm-trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            <div>
+              <h3 class="rm-trust-title">5% cashback on UPI</h3>
+              <p class="rm-trust-desc">Pay by any UPI app on delivery and get 5% back, up to ₹100.</p>
+            </div>
+          </div>
+
+          <div class="rm-trust-card">
+            <svg class="rm-trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <div>
+              <h3 class="rm-trust-title">Free delivery above ₹499</h3>
+              <p class="rm-trust-desc">Same-day dispatch for orders placed before 4 pm, city-wide.</p>
+            </div>
+          </div>
+
+          <div class="rm-trust-card">
+            <svg class="rm-trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <div>
+              <h3 class="rm-trust-title">7-day replacement</h3>
+              <p class="rm-trust-desc">Damaged or wrong item? We swap it, no questions asked.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         BESTSELLERS THIS WEEK (5-Column Grid)
+         ========================================== -->
+    <section class="rm-section">
+      <div class="rm-container">
+        <div class="rm-section-head">
+          <div>
+            <h2 class="rm-section-title">Bestsellers this week</h2>
+            <p class="rm-section-sub">What everyone is ordering on WhatsApp</p>
+          </div>
+          <a href="#all-accessories" class="rm-view-all">View all</a>
+        </div>
+        <div class="rm-grid-5" id="bestsellers-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ALL ACCESSORIES (4-Column Grid, Filterable)
+         ========================================== -->
+    <section class="rm-section" id="all-accessories">
+      <div class="rm-container">
+        <div class="rm-section-head">
+          <div>
+            <h2 class="rm-section-title">All accessories</h2>
+            <p class="rm-section-sub" id="all-count">12 products</p>
+          </div>
+          <span class="rm-section-meta">ORDER ON WHATSAPP &middot; CASH ON DELIVERY</span>
+        </div>
+        <div class="rm-grid-4" id="all-products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       FOOTER (Dark Charcoal with 2 CTA Banners)
+       ========================================== -->
+  <footer class="rm-footer">
+    <div class="rm-container">
+      <div class="rm-footer-ctas">
+        <a href="https://wa.me/918329737521?text=Hi%20ROYAL%2C%20I%20need%20help%20choosing%20accessories%20for%20my%20phone."
+          target="_blank" rel="noopener" class="rm-footer-cta-gold">
+          <div>
+            <div class="rm-cta-title">Chat with a specialist</div>
+            <div class="rm-cta-sub">Tell us your phone model, we suggest what fits.</div>
+          </div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </a>
+
+        <a href="tel:+918329737521" class="rm-footer-cta-dark">
+          <div>
+            <div class="rm-cta-title">Call to order</div>
+            <div class="rm-cta-sub">+918329737521 &middot; 10 am to 9 pm, all days</div>
+          </div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--rm-gold)" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
         </a>
       </div>
-    </div>
-  </div>
 
-  <!-- ==========================================
-       SECTION 2: HERO BANNER
-       ========================================== -->
-  <section class="hero-section hero-banner-scent">
-    <div class="hero-container">
-      <!-- Hero Text Content -->
-      <div class="hero-text-content">
-        <div class="hero-subtitle-eyebrow">SMARTWATCH DAYS</div>
-        <h1 class="hero-title">AMOLED watches<br>from <span style="color: #d4a024;">₹1,899</span><br>this week</h1>
-        <p class="hero-description">
-          Explore mid-range mobile covers, TWS earbuds, ear bands, smart watches, and fast chargers. Honest prices, cash on delivery, order on WhatsApp.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="shop.html" class="btn-banner-gold">
-            <span>Shop All Accessories</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-          <a href="#customer-favourites" class="btn-banner-outline">
-            <span>Explore Best Sellers</span>
-          </a>
-        </div>
-
-        <!-- Four Benefit Labels matching reference design -->
-        <div class="hero-badges-row banner-badges-row">
-          <div class="hero-badge-item">
-            <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-            </svg>
-            <span class="hero-badge-title">Curated Fragrances</span>
-          </div>
-
-          <div class="hero-badge-item">
-            <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 3h12l4 6-10 13L2 9Z" />
-              <path d="M11 3 8 9l4 13 4-13-3-6" />
-              <path d="M2 9h20" />
-            </svg>
-            <span class="hero-badge-title">Premium Quality</span>
-          </div>
-
-          <div class="hero-badge-item">
-            <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="1" y="3" width="15" height="13"></rect>
-              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-              <circle cx="5.5" cy="18.5" r="2.5"></circle>
-              <circle cx="18.5" cy="18.5" r="2.5"></circle>
-            </svg>
-            <span class="hero-badge-title">Shipping Across India</span>
-          </div>
-
-          <div class="hero-badge-item">
-            <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-            <span class="hero-badge-title">Secure Payments</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right-hand framed hero visual card -->
-      <div class="hero-visual-card">
-        <img src="assets/images/hero-smartwatch.jpg" alt="AMOLED Smart Watch - Royal Mobile Accessories" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SECTION 3: SHOP BY FRAGRANCE TYPE
-       ========================================== -->
-  <section class="categories-section">
-    <div class="hero-container">
-      <div class="section-top-link-row">
+      <div class="rm-footer-cols">
         <div>
-          <span class="section-label-gold">SHOP BY FRAGRANCE TYPE</span>
-          <h2 class="section-main-title">Shop by Fragrance Type</h2>
-          <p class="text-muted small mb-0" style="font-size: 0.95rem;">Choose a fragrance family that matches your mood.
-          </p>
-        </div>
-        <a href="shop.html" class="view-all-link">
-          <span>View All</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-      </div>
-
-      <div class="categories-grid">
-        <!-- Card 1: Fresh & Citrus -->
-        <a href="shop.html?cat=citrus" class="category-card">
-          <div class="category-img-box">
-            <img src="assets/images/cat-citrus.jpg" alt="Fresh & Citrus Attar Collection">
-          </div>
-          <div class="category-info-bar">
-            <div>
-              <h3>Fresh &amp; Citrus</h3>
-              <p>Bright and Refreshing</p>
-            </div>
-            <div class="category-circle-arrow" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
-          </div>
-        </a>
-
-        <!-- Card 2: Musk & Clean -->
-        <a href="shop.html?cat=musk" class="category-card">
-          <div class="category-img-box">
-            <img src="assets/images/cat-musk.jpg" alt="Musk & Clean Attar Collection">
-          </div>
-          <div class="category-info-bar">
-            <div>
-              <h3>Musk &amp; Clean</h3>
-              <p>Soft and Comforting</p>
-            </div>
-            <div class="category-circle-arrow" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
-          </div>
-        </a>
-
-        <!-- Card 3: Oud & Woody -->
-        <a href="shop.html?cat=oud" class="category-card">
-          <div class="category-img-box">
-            <img src="assets/images/cat-oud.jpg" alt="Oud & Woody Attar Collection">
-          </div>
-          <div class="category-info-bar">
-            <div>
-              <h3>Oud &amp; Woody</h3>
-              <p>Deep and Rich</p>
-            </div>
-            <div class="category-circle-arrow" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
-          </div>
-        </a>
-
-        <!-- Card 4: Sweet & Warm -->
-        <a href="shop.html?cat=floral" class="category-card">
-          <div class="category-img-box">
-            <img src="assets/images/cat-floral.jpg" alt="Sweet & Warm Attar Collection">
-          </div>
-          <div class="category-info-bar">
-            <div>
-              <h3>Sweet &amp; Warm</h3>
-              <p>Sweet and Inviting</p>
-            </div>
-            <div class="category-circle-arrow" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SECTION 4: BEST SELLERS / CUSTOMER FAVOURITES
-       ========================================== -->
-  <section id="customer-favourites" class="bestsellers-section">
-    <div class="hero-container">
-      <div class="section-center-header">
-        <span class="section-label-gold">CUSTOMER FAVOURITES</span>
-        <h2 class="section-main-title">Customer Favourites</h2>
-        <p class="text-muted small" style="font-size: 0.95rem; margin-top: 6px;">Our most loved attars, chosen by
-          fragrance enthusiasts.</p>
-        <div class="ornament-divider">
-          <span></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            aria-hidden="true">
-            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
-          </svg>
-          <span></span>
-        </div>
-      </div>
-
-      <div class="d-flex justify-content-end mb-4">
-        <a href="shop.html" class="view-all-link">
-          <span>View All Best Sellers</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-      </div>
-
-      <!-- Up to 4 actual products in responsive product grid -->
-      <div class="products-grid-row" id="index-products-container">
-        <!-- Populated dynamically from actual product catalogue by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SECTION 5: MINI ATTARS AND COMBO OFFERS
-       IMPORTANT: ONLY TWO PROMOTIONAL CARDS (GIFT SETS FULLY REMOVED)
-       ========================================== -->
-  <section class="promo-cards-section">
-    <div class="hero-container">
-      <div class="section-center-header">
-        <span class="section-label-gold">FEATURED SELECTIONS</span>
-        <h2 class="section-main-title">Your Next Favourite Scent Starts Here</h2>
-        <p class="text-muted small" style="font-size: 0.95rem; margin-top: 6px;">Discover mini attars, budget-friendly
-          options and curated combos.</p>
-        <div class="ornament-divider">
-          <span></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            aria-hidden="true">
-            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
-          </svg>
-          <span></span>
-        </div>
-      </div>
-
-      <div class="promo-cards-grid">
-        <!-- Card 1: Mini Attars -->
-        <a href="shop.html" class="promo-card">
-          <div class="promo-card-img-wrap">
-            <img src="assets/images/prod-white-musk.jpg" alt="Mini Attars Scent Aura X">
-            <span class="promo-card-badge">Pocket Friendly • 3ml</span>
-          </div>
-          <div class="promo-card-content">
-            <h3 class="promo-card-title">Mini Attars</h3>
-            <p class="promo-card-desc">Try our favourites in small sizes.</p>
-            <span class="promo-card-btn">
-              <span>Shop Mini Attars</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </span>
-          </div>
-        </a>
-
-        <!-- Card 2: Combo Packs -->
-        <a href="shop.html" class="promo-card">
-          <div class="promo-card-img-wrap">
-            <img src="assets/images/prod-oud-royal.jpg" alt="Combo Packs Scent Aura X">
-            <span class="promo-card-badge">Curated Sets</span>
-          </div>
-          <div class="promo-card-content">
-            <h3 class="promo-card-title">Combo Packs</h3>
-            <p class="promo-card-desc">Discover more fragrances together and explore available bundle offers.</p>
-            <span class="promo-card-btn">
-              <span>Shop Combos</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SECTION 6: FRAGRANCE DISCOVERY AND BUYING GUIDE
-       ========================================== -->
-  <section class="guide-section">
-    <div class="hero-container">
-      <div class="guide-grid">
-        <!-- Left Column: Fragrance Occasions -->
-        <div class="guide-column-card">
-          <span class="section-label-gold">FRAGRANCE OCCASIONS</span>
-          <h2 class="guide-col-heading">Find a Fragrance That Matches Your Mood</h2>
-          <p class="guide-col-desc">Explore fragrance notes and discover what suits you.</p>
-
-          <div class="guide-items-list" id="index-occasions-list">
-            <!-- Occasion 1 -->
-            <a href="shop.html?cat=musk" class="guide-item">
-              <div class="guide-item-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="5"></circle>
-                  <line x1="12" y1="1" x2="12" y2="3"></line>
-                  <line x1="12" y1="21" x2="12" y2="23"></line>
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                  <line x1="1" y1="12" x2="3" y2="12"></line>
-                  <line x1="21" y1="12" x2="23" y2="12"></line>
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-              </div>
-              <div class="guide-item-text">
-                <strong>Musk &amp; Clean</strong>
-                <span>Soft &amp; Long Lasting</span>
-              </div>
-            </a>
-
-            <!-- Occasion 2 -->
-            <a href="shop.html?cat=floral" class="guide-item">
-              <div class="guide-item-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                  </path>
-                </svg>
-              </div>
-              <div class="guide-item-text">
-                <strong>Floral &amp; Sweet</strong>
-                <span>Fresh &amp; Inviting</span>
-              </div>
-            </a>
-
-            <!-- Occasion 3 -->
-            <a href="shop.html?cat=chocolate" class="guide-item">
-              <div class="guide-item-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                </svg>
-              </div>
-              <div class="guide-item-text">
-                <strong>Chocolate &amp; Earthy</strong>
-                <span>Warm &amp; Comforting</span>
-              </div>
-            </a>
-
-            <!-- Occasion 4 -->
-            <a href="shop.html?cat=woody" class="guide-item">
-              <div class="guide-item-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                  </polygon>
-                </svg>
-              </div>
-              <div class="guide-item-text">
-                <strong>Woody &amp; Aquatic</strong>
-                <span>Deep &amp; Elegant</span>
-              </div>
-            </a>
-          </div>
-
-          <a href="shop.html" class="btn-hero-primary align-self-start">
-            <span>Explore by Occasion</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
+          <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="rm-footer-logo" />
+          <p class="rm-footer-about">Mobile accessories, repairing, chargers, covers and headphones. Honest prices, cash on delivery, order on WhatsApp.</p>
+          <p class="rm-footer-about" style="color:#d4d4d8;">All products carry a 7-day replacement.</p>
         </div>
 
-        <!-- Right Column: How to Choose the Right Attar? -->
-        <div class="guide-column-card">
-          <span class="section-label-gold">BUYING GUIDE</span>
-          <h2 class="guide-col-heading">How to Choose the Right Attar?</h2>
-          <p class="guide-col-desc">A simple guide to help you find your perfect scent.</p>
-
-          <div class="guide-items-list">
-            <!-- Tip 1 -->
-            <div class="guide-item">
-              <div class="guide-item-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="8" x2="12" y2="12"></line>
-                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                </svg>
-              </div>
-              <div class="guide-item-text">
-                <strong>Explore fragrance families</strong>
-                <span>Start with the scents you naturally enjoy.</span>
-              </div>
-            </div>
-
-            <!-- Tip 2 -->
-            <div class="guide-item">
-              <div class="guide-item-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                </svg>
-              </div>
-              <div class="guide-item-text">
-                <strong>Read fragrance notes</strong>
-                <span>Understand the top, heart, and base notes.</span>
-              </div>
-            </div>
-
-            <!-- Tip 3 -->
-            <div class="guide-item">
-              <div class="guide-item-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                </svg>
-              </div>
-              <div class="guide-item-text">
-                <strong>Try a smaller size</strong>
-                <span>Begin with a mini attar if you're new.</span>
-              </div>
-            </div>
-
-            <!-- Tip 4 -->
-            <div class="guide-item">
-              <div class="guide-item-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-              </div>
-              <div class="guide-item-text">
-                <strong>Choose for the occasion</strong>
-                <span>Select a fragrance that suits the moment.</span>
-              </div>
-            </div>
-          </div>
-
-          <a href="shop.html" class="btn-hero-secondary align-self-start">
-            <span>Start Exploring</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SECTION 7: WHY SHOP WITH SCENT AURA X?
-       ========================================== -->
-  <section id="about-story" class="why-shop-section">
-    <div class="hero-container">
-      <div class="section-center-header">
-        <span class="section-label-gold" style="color: var(--gold-accent);">THE SCENT AURA X PROMISE</span>
-        <h2 class="section-main-title" style="color: #FFFFFF;">A Better Way to Discover Fragrances</h2>
-        <p style="color: #D3DDD8; font-size: 0.95rem; margin-top: 6px;">Quality products, clear information, and a
-          smooth shopping experience.</p>
-        <div class="ornament-divider">
-          <span></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            aria-hidden="true">
-            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
-          </svg>
-          <span></span>
-        </div>
-      </div>
-
-      <div class="why-shop-grid">
-        <!-- Benefit 1 -->
-        <div class="why-shop-card">
-          <div class="why-shop-icon-box" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
-              <line x1="12" y1="6" x2="12" y2="8"></line>
-              <line x1="12" y1="16" x2="12" y2="18"></line>
-            </svg>
-          </div>
-          <h3>Affordable Fragrances</h3>
-          <p>Explore options at different price points.</p>
-        </div>
-
-        <!-- Benefit 2 -->
-        <div class="why-shop-card">
-          <div class="why-shop-icon-box" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-              <polyline points="10 9 9 9 8 9"></polyline>
-            </svg>
-          </div>
-          <h3>Clear Product Information</h3>
-          <p>Know what you're buying.</p>
-        </div>
-
-        <!-- Benefit 3 -->
-        <div class="why-shop-card">
-          <div class="why-shop-icon-box" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="1" y="3" width="15" height="13"></rect>
-              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-              <circle cx="5.5" cy="18.5" r="2.5"></circle>
-              <circle cx="18.5" cy="18.5" r="2.5"></circle>
-            </svg>
-          </div>
-          <h3>Shipping Across India</h3>
-          <p>Check available delivery options.</p>
-        </div>
-
-        <!-- Benefit 4 -->
-        <div class="why-shop-card">
-          <div class="why-shop-icon-box" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-          </div>
-          <h3>Customer Support</h3>
-          <p>Get help before placing an order.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SECTION 8: FRAGRANCE DISCOVERY & ARTISANAL NOTES
-       (Neutral Product Education & Discovery Guidance)
-       ========================================== -->
-  <section class="discovery-notes-section">
-    <div class="hero-container">
-      <div class="section-center-header">
-        <span class="section-label-gold">FRAGRANCE CRAFT</span>
-        <h2 class="section-main-title">Pure Artisanal Concentrates</h2>
-        <p class="text-muted small" style="font-size: 0.95rem; margin-top: 6px;">Understanding traditional attar oils
-          and how they evolve throughout the day.</p>
-        <div class="ornament-divider">
-          <span></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            aria-hidden="true">
-            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
-          </svg>
-          <span></span>
-        </div>
-      </div>
-
-      <div class="discovery-notes-grid">
-        <div class="discovery-note-card">
-          <span class="discovery-note-badge">Zero Alcohol</span>
-          <h3>100% Pure Perfume Oil</h3>
-          <p>Attars are pure fragrance extracts blended into fine botanical bases without harsh alcohol solvents,
-            providing a rich and intimate scent bubble that stays close to your pulse points.</p>
-        </div>
-
-        <div class="discovery-note-card">
-          <span class="discovery-note-badge">Natural Evolution</span>
-          <h3>Layered Dry Down</h3>
-          <p>Because there is no flash-evaporating alcohol, pure perfume oils unfurl slowly with your natural body heat,
-            revealing fresh top notes first, followed by soothing heart florals and deep wood bases.</p>
-        </div>
-
-        <div class="discovery-note-card">
-          <span class="discovery-note-badge">Direct Application</span>
-          <h3>How to Apply</h3>
-          <p>Roll a small drop onto your inner wrists, neck, or collar. Gently tap without rubbing harshly to allow the
-            delicate fragrance molecules to bloom naturally throughout the day.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SECTION 9: FREQUENTLY ASKED QUESTIONS
-       ========================================== -->
-  <section class="faq-section">
-    <div class="hero-container">
-      <div class="section-center-header">
-        <span class="section-label-gold">HELP &amp; INFORMATION</span>
-        <h2 class="section-main-title">Frequently Asked Questions</h2>
-        <p class="text-muted small" style="font-size: 0.95rem; margin-top: 6px;">Find answers to common questions about
-          our products and delivery.</p>
-        <div class="ornament-divider">
-          <span></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            aria-hidden="true">
-            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
-          </svg>
-          <span></span>
-        </div>
-      </div>
-
-      <div class="faq-grid">
-        <!-- FAQ 1 -->
-        <div class="faq-item active">
-          <button type="button" class="faq-question-btn" aria-expanded="true">
-            <span>What are the shipping charges?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>We provide flat-rate standard express shipping of ₹70 on all orders across India. Shipping details and
-              transparent order summaries are visible right before checkout.</p>
-          </div>
-        </div>
-
-        <!-- FAQ 2 -->
-        <div class="faq-item">
-          <button type="button" class="faq-question-btn" aria-expanded="false">
-            <span>How long does delivery take?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>Orders are dispatched within 24 to 48 business hours after confirmation. Delivery usually takes 3 to 7
-              working days depending on your postal pin code and regional logistics across India.</p>
-          </div>
-        </div>
-
-        <!-- FAQ 3 -->
-        <div class="faq-item">
-          <button type="button" class="faq-question-btn" aria-expanded="false">
-            <span>What payment methods do you accept?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>Orders are confirmed directly through our dedicated WhatsApp order desk, where you can securely complete
-              payment via UPI (Google Pay, PhonePe, Paytm) or bank transfer.</p>
-          </div>
-        </div>
-
-        <!-- FAQ 4 -->
-        <div class="faq-item">
-          <button type="button" class="faq-question-btn" aria-expanded="false">
-            <span>Do you offer Cash on Delivery?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>Currently, orders are processed via prepaid UPI verification to ensure quick dispatch and avoid returned
-              consignments. Please connect with us on WhatsApp if you require assistance with your payment.</p>
-          </div>
-        </div>
-
-        <!-- FAQ 5 -->
-        <div class="faq-item">
-          <button type="button" class="faq-question-btn" aria-expanded="false">
-            <span>Can I return or exchange a product?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>Due to personal hygiene and the nature of concentrated perfume oils, opened items cannot be returned. In
-              case you receive a damaged bottle or wrong parcel, inform us within 48 hours for a replacement.</p>
-          </div>
-        </div>
-
-        <!-- FAQ 6 -->
-        <div class="faq-item">
-          <button type="button" class="faq-question-btn" aria-expanded="false">
-            <span>How long do the attars last?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>Since our attars are 100% concentrated perfume oils with zero alcohol, they typically last between 6 to
-              12 hours on skin and even longer when applied to fabric garments.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SECTION 10: FINAL CALL TO ACTION
-       ========================================== -->
-  <section class="final-cta-section">
-    <div class="final-cta-container">
-      <h2 class="final-cta-title">Ready to Find Your Signature Scent?</h2>
-      <p class="final-cta-desc">
-        Explore our complete collection of attars and discover a fragrance that feels like you.
-      </p>
-      <a href="shop.html" class="btn-final-cta">
-        <span>Explore All Fragrances</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SECTION 11: FOOTER
-       ========================================== -->
-  <footer id="footer-contact" class="site-footer">
-    <div class="footer-container">
-      <div class="footer-grid">
-        <!-- Col 1: Brand & Wordmark -->
         <div>
-          <div class="d-flex align-items-center gap-2 mb-3">
-            <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="brand-logo-img" />
-            <span class="brand-title" style="font-size: 1.15rem;">SCENT AURA X</span>
-          </div>
-          <div class="brand-tagline mb-3" style="font-size: 0.65rem;">PURE FRAGRANCE, LASTING IMPRESSION</div>
-          <p style="font-size: 0.84rem; color: #9A958A; line-height: 1.6; max-width: 280px;">
-            Handcrafted artisanal attar oils made with the finest natural extracts, pure distillation, and zero alcohol.
-          </p>
-        </div>
-
-        <!-- Col 2: Quick Links -->
-        <div>
-          <h4 class="footer-col-title">Quick Links</h4>
-          <ul class="footer-links-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
+          <h3 class="rm-footer-heading">Categories</h3>
+          <ul class="rm-footer-list">
+            <li><a href="#all-accessories" data-filter-cat="covers">Mobile Covers</a></li>
+            <li><a href="#all-accessories" data-filter-cat="earbuds">Earbuds</a></li>
+            <li><a href="#all-accessories" data-filter-cat="earbands">Ear Bands</a></li>
+            <li><a href="#all-accessories" data-filter-cat="watches">Smart Watches</a></li>
+            <li><a href="#all-accessories" data-filter-cat="chargers">Chargers</a></li>
           </ul>
         </div>
 
-        <!-- Col 3: Customer Care -->
         <div>
-          <h4 class="footer-col-title">Customer Care</h4>
-          <ul class="footer-links-list">
+          <h3 class="rm-footer-heading">Ordering</h3>
+          <ul class="rm-footer-list">
+            <li><a href="https://wa.me/918329737521" target="_blank" rel="noopener">Order on WhatsApp</a></li>
+            <li><a href="tel:+918329737521">Call +918329737521</a></li>
+            <li><a href="cart.html">View Cart</a></li>
             <li><a href="shipping-policy.html">Shipping Policy</a></li>
-            <li><a href="refund-policy.html">Returns &amp; Refund Policy</a></li>
-            <li><a href="contact.html#faq">FAQs</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="refund-policy.html">Returns &amp; Refunds</a></li>
           </ul>
-        </div>
-
-        <!-- Col 4: Get in Touch & WhatsApp -->
-        <div>
-          <h4 class="footer-col-title">Get in Touch</h4>
-          <a href="mailto:scentaurax@gmail.com" class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-            </svg>
-            <span>scentaurax@gmail.com</span>
-          </a>
-          <a href="https://wa.me/918329737521
-           " target="_blank" rel="noopener noreferrer" class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
-              <path
-                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.974.551 1.834.814 2.8.814 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.586-5.766-5.772-5.766zm6.819 5.767c-.001 3.766-3.054 6.819-6.819 6.819-1.157 0-2.29-.296-3.29-.861l-3.663.96 1.002-3.666c-.633-1.042-.969-2.247-.968-3.252.001-3.766 3.054-6.819 6.819-6.819 3.765 0 6.819 3.053 6.819 6.819z" />
-            </svg>
-            <span>WhatsApp: +91 83297 37521</span>
-          </a>
-          <div class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>All Over India Delivery</span>
-          </div>
-        </div>
-
-        <!-- Col 5: Follow Us -->
-        <div>
-          <h4 class="footer-col-title">Follow Us</h4>
-          <div class="footer-social-icons">
-            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer"
-              class="footer-social-icon" aria-label="Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-          </div>
         </div>
       </div>
 
-      <div class="footer-bottom-bar">
-        <span>&copy; <span id="current-year">2026</span> Scent Aura X. All Rights Reserved.</span>
-        <div>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms &amp; Conditions</a>
-        </div>
+      <div class="rm-footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> ROYAL Mobile Accessories. Prices include GST &middot; Order confirmation on WhatsApp</span>
+        <span>BEST QUALITY &middot; BEST SERVICE &middot; TRUSTED SHOP</span>
       </div>
     </div>
   </footer>
 
-  <div id="toast-container" class="toast-container"></div>
-
-  <!-- Shared Scripts -->
-  <script src="assets/js/products.js"></script>
   <script src="assets/js/main.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      // Set dynamic current year
-      const yearEl = document.getElementById("current-year");
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    const WA_NUMBER = "918329737521";
 
-      // Sync mobile drawer cart counter
-      const syncMobileCart = () => {
-        const count = getCart().reduce((total, item) => total + (item.quantity || 1), 0);
-        const mobileCounter = document.querySelector(".mobile-drawer-cart-count");
-        if (mobileCounter) mobileCounter.textContent = count;
-      };
-      syncMobileCart();
+    const HERO_SLIDES = [
+      {
+        eyebrow: "SMARTWATCH DAYS",
+        title: 'AMOLED watches<br>from <span class="rm-gold-text">₹1,899</span><br>this week',
+        image: "assets/images/hero-smartwatch.jpg",
+        alt: "AMOLED Smart Watch"
+      },
+      {
+        eyebrow: "WIRELESS AUDIO",
+        title: 'TWS Earbuds<br>starting <span class="rm-gold-text">₹1,299</span><br>with deep bass',
+        image: "assets/images/cat-earbuds.jpg",
+        alt: "Wireless TWS Earbuds"
+      },
+      {
+        eyebrow: "FAST CHARGING",
+        title: '65W GaN Chargers<br>from <span class="rm-gold-text">₹1,099</span><br>safe &amp; rapid',
+        image: "assets/images/cat-chargers.jpg",
+        alt: "Fast GaN Charger"
+      }
+    ];
 
-      const loadedProducts = await loadProducts();
+    const CATALOG = [
+      { id: "p1", brand: "SPIGEN", name: "Spigen Ultra Hybrid Clear Case — iPhone 15", category: "covers", price: 1299, mrp: 2499, discount: "48% OFF", rating: "4.5", reviews: "1284", image: "assets/images/prod-clear-case.jpg", deal: false, best: true },
+      { id: "p2", brand: "RINGKE", name: "Silicone Protective Case — Combo Pack", category: "covers", price: 899, mrp: 1699, discount: "47% OFF", rating: "4.3", reviews: "2040", image: "assets/images/cat-covers.jpg", deal: true, best: false },
+      { id: "p3", brand: "BOAT", name: "boAt Airdopes 191G ANC Earbuds", category: "earbuds", price: 1799, mrp: 3990, discount: "55% OFF", rating: "4.3", reviews: "3120", image: "assets/images/prod-white-earbuds.jpg", deal: false, best: true },
+      { id: "p4", brand: "NOISE", name: "Noise Buds VS104 TWS Earbuds", category: "earbuds", price: 1299, mrp: 2999, discount: "57% OFF", rating: "4.1", reviews: "5891", image: "assets/images/prod-black-earbuds.jpg", deal: true, best: false },
+      { id: "p5", brand: "ONEPLUS", name: "OnePlus Buds 3 Wireless Earbuds", category: "earbuds", price: 3499, mrp: 5499, discount: "36% OFF", rating: "4.6", reviews: "741", image: "assets/images/cat-earbuds.jpg", deal: false, best: false },
+      { id: "p6", brand: "BOAT", name: "boAt Rockerz 255 Pro+ Neckband", category: "earbands", price: 899, mrp: 1990, discount: "55% OFF", rating: "4.2", reviews: "4120", image: "assets/images/cat-earbands.jpg", deal: false, best: true },
+      { id: "p7", brand: "REALME", name: "realme Buds Wireless 3 Neckband", category: "earbands", price: 1299, mrp: 2499, discount: "48% OFF", rating: "4.3", reviews: "1870", image: "assets/images/cat-earbands.jpg", deal: true, best: false },
+      { id: "p8", brand: "NOISE", name: "Noise ColorFit Pro 5 AMOLED Smart Watch", category: "watches", price: 1899, mrp: 4999, discount: "62% OFF", rating: "4.4", reviews: "9210", image: "assets/images/hero-smartwatch.jpg", deal: false, best: true },
+      { id: "p9", brand: "BOAT", name: "boAt Wave Sigma Rugged Smart Watch", category: "watches", price: 2199, mrp: 5999, discount: "63% OFF", rating: "4.3", reviews: "1304", image: "assets/images/prod-rugged-watch.jpg", deal: false, best: false },
+      { id: "p10", brand: "ANKER", name: "Anker 65W GaN Fast Charger", category: "chargers", price: 2499, mrp: 3999, discount: "38% OFF", rating: "4.6", reviews: "3380", image: "assets/images/cat-chargers.jpg", deal: false, best: true },
+      { id: "p11", brand: "PORTRONICS", name: "Portronics 15W Wireless Charging Pad", category: "chargers", price: 1099, mrp: 1999, discount: "45% OFF", rating: "4.2", reviews: "2785", image: "assets/images/prod-wireless-pad.jpg", deal: true, best: false },
+      { id: "p12", brand: "ROYAL", name: "Ultra Clear MagSafe Bumper Case", category: "covers", price: 799, mrp: 1499, discount: "47% OFF", rating: "4.4", reviews: "910", image: "assets/images/prod-clear-case.jpg", deal: false, best: false }
+    ];
 
-      // Dynamically generate Shop by Fragrance Type category cards from spreadsheet products
-      const categoriesGrid = document.querySelector(".categories-grid");
-      if (categoriesGrid && loadedProducts && loadedProducts.length > 0) {
-        // Collect unique categories and assign an image and sample description
-        const categoryMap = new Map();
-        loadedProducts.forEach(p => {
-          if (!p.category) return;
-          const rawCats = String(p.category).split(/[,/|]+/).map(c => c.trim()).filter(Boolean);
-          rawCats.forEach(catName => {
-            const key = catName.toLowerCase();
-            if (!categoryMap.has(key)) {
-              categoryMap.set(key, {
-                name: catName,
-                slug: encodeURIComponent(key),
-                imageUrl: p.imageUrl || "assets/images/cat-musk.jpg",
-                count: 1
-              });
-            } else {
-              categoryMap.get(key).count++;
-            }
-          });
+    function waOrderLink(p) {
+      const msg = `Hi ROYAL Mobile Accessories, I want to order: ${p.name} (₹${p.price.toLocaleString('en-IN')}). Please share delivery details.`;
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function cardHTML(p) {
+      return `
+        <article class="rm-prod-card">
+          <div class="rm-prod-img-box">
+            <span class="rm-discount-badge">${p.discount}</span>
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="rm-prod-body">
+            <div class="rm-prod-brand">${p.brand}</div>
+            <h3 class="rm-prod-title">${p.name}</h3>
+            <div class="rm-prod-rating"><span class="rm-star">&#9733;</span> ${p.rating} (${p.reviews})</div>
+            <div class="rm-prod-price-row">
+              <span class="rm-price-now">₹${p.price.toLocaleString('en-IN')}</span>
+              <span class="rm-price-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
+            </div>
+            <a href="${waOrderLink(p)}" target="_blank" rel="noopener" class="rm-card-wa-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              <span>Order on WhatsApp</span>
+            </a>
+          </div>
+        </article>`;
+    }
+
+    let currentSlide = 0;
+    function showSlide(i) {
+      currentSlide = (i + HERO_SLIDES.length) % HERO_SLIDES.length;
+      const s = HERO_SLIDES[currentSlide];
+      document.getElementById("hero-eyebrow").textContent = s.eyebrow;
+      document.getElementById("hero-title").innerHTML = s.title;
+      const img = document.getElementById("hero-image");
+      img.src = s.image;
+      img.alt = s.alt;
+      document.querySelectorAll(".rm-hero-dot").forEach((d, idx) => d.classList.toggle("active", idx === currentSlide));
+    }
+
+    let activeCat = "all";
+    let searchQuery = "";
+
+    function renderAll() {
+      const filtered = CATALOG.filter(p => {
+        const matchCat = activeCat === "all" || p.category === activeCat;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById("all-count").textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+      document.getElementById("all-products-grid").innerHTML = filtered.length
+        ? filtered.map(cardHTML).join("")
+        : `<p style="grid-column:1/-1;color:#6b7280;padding:24px 0;">No products found matching your filter.</p>`;
+    }
+
+    function setCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".rm-pill").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
+      renderAll();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("deals-grid").innerHTML = CATALOG.filter(p => p.deal).map(cardHTML).join("");
+      document.getElementById("bestsellers-grid").innerHTML = CATALOG.filter(p => p.best).map(cardHTML).join("");
+      renderAll();
+
+      document.getElementById("hero-prev").addEventListener("click", () => showSlide(currentSlide - 1));
+      document.getElementById("hero-next").addEventListener("click", () => showSlide(currentSlide + 1));
+      document.querySelectorAll(".rm-hero-dot").forEach(d => d.addEventListener("click", () => showSlide(Number(d.dataset.slide))));
+
+      document.querySelectorAll(".rm-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setCategory(btn.dataset.cat);
+          document.getElementById("all-accessories").scrollIntoView({ behavior: "smooth", block: "start" });
         });
+      });
 
-        if (categoryMap.size > 0) {
-          categoriesGrid.innerHTML = "";
-          const topCategories = Array.from(categoryMap.values())
-            .sort((a, b) => b.count - a.count)
-            .slice(0, 4);
-          topCategories.forEach(cat => {
-            const catCard = `
-              <a href="shop.html?cat=${cat.slug}" class="category-card">
-                <div class="category-img-box">
-                  <img src="${cat.imageUrl}" alt="${cat.name} Attar Collection" onerror="this.onerror=null;this.src='assets/images/cat-musk.jpg';">
-                </div>
-                <div class="category-info-bar">
-                  <div>
-                    <h3>${cat.name}</h3>
-                    <p>${cat.count} Fragrance${cat.count === 1 ? '' : 's'}</p>
-                  </div>
-                  <div class="category-circle-arrow" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </div>
-                </div>
-              </a>
-            `;
-            categoriesGrid.innerHTML += catCard;
-          });
-        }
-      }
+      document.querySelectorAll("[data-filter-cat]").forEach(el => {
+        el.addEventListener("click", () => setCategory(el.dataset.filterCat));
+      });
 
-      // Render Customer Favourites / Best Sellers from loaded products
-      const container = document.getElementById("index-products-container");
+      document.getElementById("rm-search-input").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderAll();
+      });
 
-      if (!loadedProducts || loadedProducts.length === 0) {
-        if (container) {
-          container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">No products available at the moment.</p></div>`;
-        }
-        return;
-      }
-
-      if (container) {
-        container.innerHTML = "";
-
-        // Pick bestsellers or all available products (up to 4 products)
-        const bestsellers = loadedProducts.filter(p => p.isBestseller);
-        const productsToDisplay = bestsellers.length > 0 ? bestsellers.slice(0, 4) : loadedProducts.slice(0, 4);
-
-        productsToDisplay.forEach((product, idx) => {
-          const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 99, name: "3ml", id: "3ml" };
-          const isBestsellerBadge = idx === 0 || product.isBestseller;
-          const shortDesc = product.description ? (product.description.length > 72 ? product.description.substring(0, 70) + "..." : product.description) : (product.subCategory || product.category || "Pure concentrated perfume oil");
-
-          const card = `
-                <div class="attar-product-card">
-                  ${isBestsellerBadge ? '<span class="card-badge-bestseller">Customer Favourite</span>' : ''}
-                  <a href="product.html?id=${product.id}" class="product-img-wrap" aria-label="${product.name}">
-                    <img src="${product.imageUrl}" alt="${product.name}" onerror="this.onerror=null;this.src='assets/images/prod-oud-royal.jpg';">
-                  </a>
-                  <div class="product-card-details">
-                    <div class="product-item-meta-row">
-                      <span class="product-bottle-size-badge">${defaultVariation.name} Bottle</span>
-                    </div>
-                    <h3 class="product-item-title">
-                      <a href="product.html?id=${product.id}">${product.name}</a>
-                    </h3>
-                    <div class="product-item-price">₹${defaultVariation.price}</div>
-                    <div class="product-item-subtext">${shortDesc}</div>
-                    
-                    <div class="mt-auto pt-2">
-                      <a href="product.html?id=${product.id}" class="btn-card-select-size" aria-label="Select Size for ${product.name}">
-                        <span>Select Size</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <line x1="5" y1="12" x2="19" y2="12"></line>
-                          <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              `;
-          container.innerHTML += card;
-        });
-      }
+      if (typeof updateCartCount === "function") updateCartCount();
+      if (typeof updateCopyrightYear === "function") updateCopyrightYear();
     });
   </script>
 </body>
