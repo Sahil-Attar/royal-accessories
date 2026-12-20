@@ -126,14 +126,14 @@
    ========================================================================== */
 .hero-section.hero-banner-scent {
   position: relative;
-  background-color: #081a14;
+  background-color: #1e3a5f;
   background-image: 
     linear-gradient(90deg, 
-      rgba(6, 20, 16, 0.96) 0%, 
-      rgba(6, 20, 16, 0.88) 35%, 
-      rgba(7, 24, 19, 0.55) 55%, 
-      rgba(7, 24, 19, 0.12) 72%, 
-      rgba(6, 20, 16, 0.15) 100%),
+      rgba(22, 45, 74, 0.96) 0%, 
+      rgba(30, 58, 95, 0.88) 35%, 
+      rgba(30, 58, 95, 0.55) 55%, 
+      rgba(30, 58, 95, 0.20) 75%, 
+      rgba(22, 45, 74, 0.25) 100%),
     url('../images/scent-aura-panoramic-hero.jpg');
   background-size: cover;
   background-position: right center;
@@ -143,14 +143,14 @@
   align-items: center;
   padding: 68px 0 60px;
   overflow: hidden;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  border-bottom: 1px solid rgba(200, 169, 107, 0.25);
 }
 
 .hero-section.hero-banner-scent::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 82% 52%, rgba(212, 175, 55, 0.08) 0%, transparent 65%);
+  background: radial-gradient(circle at 82% 52%, rgba(200, 169, 107, 0.1) 0%, transparent 65%);
   pointer-events: none;
 }
 
