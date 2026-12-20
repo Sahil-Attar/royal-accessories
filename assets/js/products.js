@@ -1,9 +1,6 @@
-// Set your deployed Web App URL here after you deploy your Google Apps Script
-const API_URL = "https://script.google.com/macros/s/AKfycbyXJafnHNXsO5Cdm8jdO_YY6CR3zPRcYnTWS-x5ppu9Lq-qMr6y7ki4mrziQLCY1ekw/exec";
-
-// Products loaded dynamically from Google Spreadsheet
+// Spreadsheet integration disabled for now
 let products = [];
-let isProductsLoaded = false;
+let isProductsLoaded = true;
 
 // Helper to convert Google Drive sharing links, Dropbox links, etc. into direct embeddable image URLs
 function formatProductImageUrl(url) {
@@ -30,56 +27,8 @@ function formatProductImageUrl(url) {
     return trimmed;
 }
 
-// Fetch products from Google Sheets API
+// Return local products array (spreadsheet fetch removed for now)
 async function loadProducts() {
-    if (isProductsLoaded) return products;
-
-    try {
-        const fetchPromise = fetch(`${API_URL}?t=${Date.now()}`);
-        const timeoutPromise = new Promise((_, reject) => 
-            setTimeout(() => reject(new Error("Products fetch timeout")), 6000)
-        );
-
-        const response = await Promise.race([fetchPromise, timeoutPromise]);
-        const json = await response.json();
-        if (json.status === "success" && Array.isArray(json.data) && json.data.length > 0) {
-            // Process and format image URLs for all items fetched from Google Sheet
-            const fetchedList = json.data.map(item => {
-                if (item.imageUrl) {
-                    item.imageUrl = formatProductImageUrl(item.imageUrl);
-                } else {
-                    item.imageUrl = "assets/images/prod-oud-royal.jpg";
-                }
-
-                // Parse and format gallery images from item.images or item.imageUrl
-                let rawList = [];
-                if (Array.isArray(item.images) && item.images.length > 0) {
-                    rawList = item.images;
-                } else if (typeof item.images === 'string' && item.images.trim()) {
-                    rawList = item.images.split(/[\n,;]+/);
-                } else if (typeof item.imageUrl === 'string' && item.imageUrl.trim()) {
-                    // Split in case multiple URLs are passed directly in Image_URL
-                    rawList = item.imageUrl.split(/[\n,;]+/);
-                }
-
-                const cleanList = rawList.map(u => String(u).trim()).filter(Boolean).map(formatProductImageUrl);
-                item.images = cleanList.length > 0 ? cleanList : [item.imageUrl];
-                if (cleanList.length > 0) {
-                    item.imageUrl = cleanList[0];
-                }
-
-                return item;
-            });
-
-            // Use only the products from the spreadsheet
-            products = fetchedList;
-            isProductsLoaded = true;
-            return products;
-        }
-    } catch (e) {
-        console.warn("Error loading products from spreadsheet:", e);
-    }
-
     isProductsLoaded = true;
     return products;
 }
