@@ -1,363 +1,121 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore Scent Aura X collection of pure, concentrated alcohol-free attars." />
-  <title>Shop All Attars | Scent Aura X</title>
-
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/premium.css">
-  <style>
-    .combo-filter-btn {
-      background: #FFFFFF;
-      border: 1px solid var(--border-subtle);
-      color: var(--primary-dark);
-      padding: 8px 20px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .combo-filter-btn:hover,
-    .combo-filter-btn.active {
-      background: var(--primary-dark);
-      color: #FFFFFF;
-      border-color: var(--primary-dark);
-      box-shadow: 0 4px 14px rgba(7, 30, 24, 0.15);
-    }
-  </style>
+  <title>All Products | Royal Accessories</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/home-reference.css">
 </head>
-
-<body>
-  <!-- ==========================================
-       HEADER AND NAVIGATION
-       ========================================== -->
-  <header class="site-header">
-    <div class="header-container">
-      <!-- Logo / Brand Wordmark -->
-      <a href="index.html" class="brand-wrapper" aria-label="Scent Aura X Home">
-        <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="brand-logo-img" />
-        <div class="brand-text-block">
-          <span class="brand-title">ROYAL</span>
-          <span class="brand-tagline">MOBILE ACCESSORIES</span>
-        </div>
-      </a>
-
-      <!-- Center Desktop Links -->
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="shop.html" class="active">Shop</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-
-      <!-- Right Header Actions (Cart, Mobile Toggle) -->
-      <div class="header-actions">
-        <!-- Cart with Live Count Badge -->
-        <a href="cart.html" class="header-icon-btn position-relative" aria-label="Shopping Cart">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          <span id="cart-count-badge" class="cart-counter">0</span>
+<body class="rm-home">
+  <header class="rm-header">
+    <div class="rm-container">
+      <div class="rm-header-top">
+        <a href="index.html" class="rm-brand" aria-label="Royal Accessories Home">
+          <span class="rm-brand-name">Royal Accessories<span class="rm-brand-dot">.</span></span>
+          <span class="rm-brand-sub">Mobile &amp; <span>Tech Store</span></span>
         </a>
-
-        <!-- Mobile Navigation Menu Toggle -->
-        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle-btn"
-          aria-label="Open mobile navigation menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
+        <div class="rm-search-wrap">
+          <svg class="rm-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="rm-search-input" class="rm-search-input" placeholder="Search covers, earbuds, chargers" aria-label="Search accessories" />
+        </div>
+        <div class="rm-header-actions">
+          <a href="tel:+919096594568" class="rm-phone-link"><span>+91 90965 94568</span></a>
+          <a href="https://wa.me/919096594568?text=Hi%20Royal%20Accessories%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" class="rm-wa-btn"><span>Order on WhatsApp</span></a>
+          <a href="cart.html" class="rm-cart-link" aria-label="Shopping Cart">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span id="cart-count-badge" class="rm-cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="rm-cat-bar-wrap">
+      <div class="rm-container">
+        <nav class="rm-cat-bar" aria-label="Product categories">
+          <a href="index.html" class="rm-pill">Home</a>
+          <a href="shop.html" class="rm-pill active">All products</a>
+          <a href="covers.html" class="rm-pill">Covers</a>
+          <a href="earbuds.html" class="rm-pill">Earbuds</a>
+          <a href="earbands.html" class="rm-pill">Ear Bands</a>
+          <a href="watches.html" class="rm-pill">Watches</a>
+          <a href="chargers.html" class="rm-pill">Chargers</a>
+          <a href="other-tech.html" class="rm-pill">Other Tech</a>
+          <a href="about.html" class="rm-pill">About</a>
+          <a href="contact.html" class="rm-pill">Contact</a>
+        </nav>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-    <div class="mobile-nav-panel">
-      <div class="mobile-nav-header">
-        <div class="d-flex align-items-center gap-2">
-          <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="brand-logo-img" />
-          <span class="brand-title" style="font-size: 1.05rem;">SCENT AURA X</span>
+  <main>
+    <section class="rm-section" style="padding-top: 20px; padding-bottom: 28px;">
+      <div class="rm-container">
+        <div class="rm-panel">
+          <div class="rm-section-head">
+            <div>
+              <h1 class="rm-section-title" style="font-size: 1.5rem;">All Products</h1>
+              <p class="rm-section-sub">Browse our complete collection of mobile covers, earbuds, watches, chargers, and more.</p>
+            </div>
+            <span class="rm-section-meta" id="page-product-count">0 products</span>
+          </div>
+          <div class="rm-grid-4" id="page-products-grid"></div>
         </div>
-        <button type="button" class="mobile-nav-close" id="mobile-nav-close-btn"
-          aria-label="Close navigation menu">&times;</button>
       </div>
-      <ul class="mobile-nav-list">
-        <li><a href="index.html"><span>Home</span> &rarr;</a></li>
-        <li><a href="shop.html" class="active"><span>Shop</span> &rarr;</a></li>
-        <li><a href="about.html"><span>About</span> &rarr;</a></li>
-        <li><a href="contact.html"><span>Contact</span> &rarr;</a></li>
-      </ul>
-      <div class="mt-auto pt-4 border-top border-secondary">
-        <a href="cart.html" class="btn btn-sm w-100 py-2 rounded-pill fw-bold"
-          style="background: var(--gold-accent); color: var(--primary-dark);">
-          View Cart (<span class="mobile-drawer-cart-count">0</span>)
+    </section>
+  </main>
+
+  <footer class="rm-footer">
+    <div class="rm-container">
+      <div class="rm-footer-ctas">
+        <a href="https://wa.me/919096594568?text=Hi%20Royal%20Accessories%2C%20I%20need%20help%20choosing%20accessories." target="_blank" rel="noopener" class="rm-footer-cta-amber">
+          <div>
+            <div class="rm-cta-title">Chat with a specialist</div>
+            <div class="rm-cta-sub">Tell us your phone model, we suggest what fits.</div>
+          </div>
+        </a>
+        <a href="tel:+919096594568" class="rm-footer-cta-blue">
+          <div>
+            <div class="rm-cta-title">Call to order</div>
+            <div class="rm-cta-sub">+91 90965 94568 &middot; 10 am to 9 pm, all days</div>
+          </div>
         </a>
       </div>
-    </div>
-  </div>
-
-  <!-- Banner -->
-  <section class="py-5" style="background-color: var(--primary-dark); color: #fff; text-align: center;">
-    <div class="container py-3">
-      <span class="section-label-gold" style="color: var(--gold-accent);">SCENT AURA X ATELIER</span>
-      <h1 class="font-serif mt-2 mb-3" style="font-size: 2.8rem; color: #fff;">The Full Collection</h1>
-      <p class="mx-auto" style="max-width: 620px; color: #D3DDD8; font-size: 0.95rem; line-height: 1.6;">
-        Explore our handcrafted artisanal attars. Distilled from rare agarwood, soothing white flowers, precious amber,
-        and fragrant musk — 100% alcohol-free.
-      </p>
-    </div>
-  </section>
-
-  <!-- Product Grid -->
-  <section class="py-5">
-    <div class="hero-container">
-      <!-- Category Filter Pills Bar -->
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-4" id="shop-category-pills">
-        <a href="shop.html" class="combo-filter-btn active" data-cat="all">All Attars</a>
-      </div>
-
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-2 border-bottom">
+      <div class="rm-footer-cols">
         <div>
-          <span class="fw-bold text-dark small text-uppercase" id="shop-category-heading">Showing All Attars</span>
-          <span class="badge bg-light text-dark ms-2" id="shop-filter-badge"
-            style="display: none; border: 1px solid var(--border-subtle);"></span>
+          <div class="rm-footer-text-logo">Royal Accessories<span>.</span></div>
+          <p class="rm-footer-about">Mobile accessories, repairing, chargers, covers and headphones. Honest prices, cash on delivery, order on WhatsApp.</p>
         </div>
-        <div class="d-flex align-items-center gap-2">
-          <a href="shop.html" id="shop-reset-filter-btn" class="btn btn-sm btn-outline-secondary rounded-pill px-3"
-            style="display: none; font-size: 0.78rem;">Clear Filter</a>
-          <span class="text-muted small">Pan-India Express Shipping</span>
-        </div>
-      </div>
-
-      <div class="products-grid-row" id="shop-products-container">
-        <div class="col-12 text-center py-5">
-          <div class="spinner-border text-dark" role="status"></div>
-          <p class="mt-3 text-muted">Loading collection...</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       FOOTER
-       ========================================== -->
-  <footer id="footer-contact" class="site-footer">
-    <div class="footer-container">
-      <div class="footer-grid">
-        <!-- Col 1: Brand & Wordmark -->
         <div>
-          <div class="d-flex align-items-center gap-2 mb-3">
-            <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="brand-logo-img" />
-            <span class="brand-title" style="font-size: 1.15rem;">SCENT AURA X</span>
-          </div>
-          <div class="brand-tagline mb-3" style="font-size: 0.65rem;">PURE FRAGRANCE, LASTING IMPRESSION</div>
-          <p style="font-size: 0.84rem; color: #9A958A; line-height: 1.6; max-width: 280px;">
-            Handcrafted artisanal attar oils made with the finest natural extracts, pure distillation, and zero alcohol.
-          </p>
+          <h3 class="rm-footer-heading">Categories</h3>
+          <ul class="rm-footer-list">
+            <li><a href="covers.html">Mobile Covers</a></li>
+            <li><a href="earbuds.html">Earbuds</a></li>
+            <li><a href="earbands.html">Ear Bands</a></li>
+            <li><a href="watches.html">Smart Watches</a></li>
+            <li><a href="chargers.html">Chargers</a></li>
+            <li><a href="other-tech.html">Other Tech</a></li>
+          </ul>
         </div>
-
-        <!-- Col 2: Quick Links -->
         <div>
-          <h4 class="footer-col-title">Quick Links</h4>
-          <ul class="footer-links-list">
+          <h3 class="rm-footer-heading">Pages</h3>
+          <ul class="rm-footer-list">
             <li><a href="index.html">Home</a></li>
-            <li><a href="shop.html">Shop</a></li>
+            <li><a href="shop.html">All Products</a></li>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 3: Customer Care -->
-        <div>
-          <h4 class="footer-col-title">Customer Care</h4>
-          <ul class="footer-links-list">
-            <li><a href="shipping-policy.html">Shipping Policy</a></li>
-            <li><a href="refund-policy.html">Returns &amp; Refund Policy</a></li>
-            <li><a href="contact.html#faq">FAQs</a></li>
             <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">View Cart</a></li>
           </ul>
-        </div>
-
-        <!-- Col 4: Get in Touch & WhatsApp -->
-        <div>
-          <h4 class="footer-col-title">Get in Touch</h4>
-          <a href="mailto:scentaurax@gmail.com" class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-            </svg>
-            <span>scentaurax@gmail.com</span>
-          </a>
-          <!--  -->
-          <div class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>All Over India Delivery</span>
-          </div>
-        </div>
-
-        <!-- Col 5: Follow Us -->
-        <div>
-          <h4 class="footer-col-title">Follow Us</h4>
-          <div class="footer-social-icons">
-            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer"
-              class="footer-social-icon" aria-label="Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-          </div>
         </div>
       </div>
-
-      <div class="footer-bottom-bar">
-        <span>&copy; <span id="current-year">2026</span> Scent Aura X. All Rights Reserved.</span>
-        <div>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms &amp; Conditions</a>
-        </div>
+      <div class="rm-footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Royal Accessories. Prices include GST &middot; Order confirmation on WhatsApp</span>
+        <span>BEST QUALITY &middot; BEST SERVICE &middot; TRUSTED SHOP</span>
       </div>
     </div>
   </footer>
 
-  <div id="toast-container" class="toast-container"></div>
-
-  <script src="assets/js/products.js"></script>
   <script src="assets/js/main.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      const container = document.getElementById("shop-products-container");
-      const headingEl = document.getElementById("shop-category-heading");
-      const badgeEl = document.getElementById("shop-filter-badge");
-      const resetBtn = document.getElementById("shop-reset-filter-btn");
-      const pillsContainer = document.getElementById("shop-category-pills");
-
-      // Check category from URL query parameters (e.g. ?cat=musk, ?category=Floral)
-      const urlParams = new URLSearchParams(window.location.search);
-      const rawCatParam = (urlParams.get("cat") || urlParams.get("category") || "").trim();
-      const catParam = rawCatParam.toLowerCase();
-
-      const loadedProducts = await loadProducts();
-
-      if (!loadedProducts || loadedProducts.length === 0) {
-        container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">No products available at the moment.</p></div>`;
-        return;
-      }
-
-      // Helper to extract category tokens from product.category string (e.g. "Chocolate, Musk" -> ["chocolate", "musk"])
-      const getProductCategories = (p) => {
-        if (!p || !p.category) return [];
-        return String(p.category)
-          .split(/[,/|]+/)
-          .map(c => c.trim().toLowerCase())
-          .filter(Boolean);
-      };
-
-      // Collect all distinct categories from loaded products for filter pills
-      const allCategories = new Set();
-      loadedProducts.forEach(p => {
-        getProductCategories(p).forEach(c => allCategories.add(c));
-      });
-
-      // Render category filter buttons/pills
-      if (pillsContainer && allCategories.size > 0) {
-        let pillsHtml = `<a href="shop.html" class="combo-filter-btn ${!catParam ? 'active' : ''}">All Attars</a>`;
-        Array.from(allCategories).sort().forEach(catName => {
-          const isActive = catParam && (catParam === catName || catParam.includes(catName) || catName.includes(catParam));
-          const displayName = catName.charAt(0).toUpperCase() + catName.slice(1);
-          pillsHtml += `<a href="shop.html?cat=${encodeURIComponent(catName)}" class="combo-filter-btn ${isActive ? 'active' : ''}">${displayName}</a>`;
-        });
-        pillsContainer.innerHTML = pillsHtml;
-      }
-
-      // Filter products by category strictly against product.category
-      let displayProducts = loadedProducts;
-      if (catParam) {
-        displayProducts = loadedProducts.filter(product => {
-          const cats = getProductCategories(product);
-          // Match if any of the product's categories contains the search term or matches it
-          return cats.some(c => c.includes(catParam) || catParam.includes(c));
-        });
-
-        // Update heading and badge
-        const prettyCat = catParam.charAt(0).toUpperCase() + catParam.slice(1);
-        if (headingEl) headingEl.textContent = `Showing: ${prettyCat} Attars`;
-        if (badgeEl) {
-          badgeEl.textContent = `${displayProducts.length} Product${displayProducts.length === 1 ? '' : 's'}`;
-          badgeEl.style.display = "inline-block";
-        }
-        if (resetBtn) resetBtn.style.display = "inline-flex";
-      }
-
-      if (displayProducts.length === 0) {
-        container.innerHTML = `
-          <div class="col-12 text-center py-5">
-            <p class="text-muted mb-3">No products found matching "${rawCatParam}".</p>
-            <a href="shop.html" class="btn btn-sm btn-dark rounded-pill px-4">View All Attars</a>
-          </div>`;
-        return;
-      }
-
-      container.innerHTML = "";
-
-      displayProducts.forEach((product, idx) => {
-        const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 99, name: "3ml", id: "3ml" };
-        const isBestsellerBadge = idx === 0 || product.isBestseller;
-        const subText = product.subCategory || product.category || "Pure & Long Lasting Attar";
-
-        const card = `
-              <div class="attar-product-card">
-                ${isBestsellerBadge ? '<span class="card-badge-bestseller">Bestseller</span>' : ''}
-                <a href="product.html?id=${product.id}" class="product-img-wrap">
-                  <img src="${product.imageUrl}" alt="${product.name}" onerror="this.onerror=null;this.src='assets/images/prod-oud-royal.jpg';">
-                </a>
-                <div class="product-card-details">
-                  <h3 class="product-item-title">
-                    <a href="product.html?id=${product.id}">${product.name}</a>
-                  </h3>
-                  <div class="product-item-price">From ₹${defaultVariation.price}</div>
-                  <div class="product-item-subtext">${subText}</div>
-                  
-                  <div class="mt-auto pt-2">
-                    <a href="product.html?id=${product.id}" class="btn-card-select-size">
-                      <span>Select Size</span>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            `;
-        container.innerHTML += card;
-      });
-    });
-  </script>
+  <script src="assets/js/catalog.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => initRoyalCategoryPage("all"));</script>
 </body>
-
 </html>
