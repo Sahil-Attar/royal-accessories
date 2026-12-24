@@ -516,36 +516,10 @@ a {
   color: #ffffff;
 }
 
-/* ---------- SHOP BY CATEGORY (Auto-Scrolling Carousel) ---------- */
-@keyframes rmCatMarquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.rm-cat-carousel {
-  overflow: hidden;
-  width: 100%;
-  position: relative;
-}
-
-.rm-cat-track {
-  display: flex;
-  gap: 14px;
-  width: max-content;
-  animation: rmCatMarquee 26s linear infinite;
-}
-
-.rm-cat-carousel:hover .rm-cat-track {
-  animation-play-state: paused;
-}
-
+/* ---------- SHOP BY CATEGORY (2 Rows: 4 on Row 1, 2 on Row 2) ---------- */
 .rm-cat-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
 }
 
@@ -558,8 +532,21 @@ a {
   color: #ffffff;
   transition: transform 0.2s, box-shadow 0.2s;
   min-height: 278px;
-  width: 224px;
-  flex-shrink: 0;
+}
+
+.rm-cat-card:nth-child(5),
+.rm-cat-card:nth-child(6) {
+  grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+  .rm-cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rm-cat-card:nth-child(5),
+  .rm-cat-card:nth-child(6) {
+    grid-column: span 1;
+  }
 }
 
 .rm-cat-card:hover {
