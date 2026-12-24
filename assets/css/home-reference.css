@@ -516,11 +516,11 @@ a {
   color: #ffffff;
 }
 
-/* ---------- SHOP BY CATEGORY (2 Rows: 4 on Row 1, 2 on Row 2) ---------- */
+/* ---------- SHOP BY CATEGORY (2 Rows: 3 and 3) ---------- */
 .rm-cat-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
 }
 
 .rm-cat-card {
@@ -534,18 +534,9 @@ a {
   min-height: 278px;
 }
 
-.rm-cat-card:nth-child(5),
-.rm-cat-card:nth-child(6) {
-  grid-column: span 2;
-}
-
 @media (max-width: 768px) {
   .rm-cat-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .rm-cat-card:nth-child(5),
-  .rm-cat-card:nth-child(6) {
-    grid-column: span 1;
   }
 }
 
