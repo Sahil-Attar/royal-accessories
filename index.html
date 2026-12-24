@@ -110,6 +110,9 @@
               <button type="button" class="rm-hero-dot" data-slide="2" aria-label="Slide 3"></button>
             </div>
           </div>
+          <div class="rm-hero-progress" aria-hidden="true">
+            <div class="rm-hero-progress-bar" id="hero-progress-bar"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -442,8 +445,14 @@
         eyebrow.classList.remove("is-switching");
         title.classList.remove("is-switching");
         img.classList.remove("is-switching");
+        const bar = document.getElementById("hero-progress-bar");
+        if (bar) {
+          bar.style.animation = "none";
+          void bar.offsetWidth;
+          bar.style.animation = "";
+        }
         isSliding = false;
-      }, 320);
+      }, 360);
     }
 
     function startHeroAuto() {
