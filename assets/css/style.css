@@ -1,31 +1,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
 
 :root {
-  --primary-dark: #141414;
-  /* Deep Charcoal Black */
-  --primary-forest: #1f1f1f;
-  /* Dark Surface */
-  --primary-emerald: #262626;
-  /* Elevated Dark Surface */
-  --gold-primary: #d4a024;
-  /* Rich Warm Gold */
-  --gold-accent: #d4a024;
-  /* Gold Accent */
-  --gold-light: #f6f1e7;
-  /* Soft Warm Cream Hero */
-  --gold-dark: #b38318;
-  /* Dark Bronzed Gold */
-  --page-bg: #ffffff;
-  /* Crisp White Canvas */
+  --primary-dark: #2874f0;
+  /* Fresh Trust Blue (Flipkart/Amazon feel) */
+  --primary-forest: #1b5fd1;
+  /* Deeper Trust Blue */
+  --primary-emerald: #172337;
+  /* Clean Slate Navy Footer */
+  --gold-primary: #ff9f00;
+  /* Fresh Amber CTA */
+  --gold-accent: #ff9f00;
+  /* Amber Accent */
+  --gold-light: #e8f1ff;
+  /* Soft Ice Blue Highlight */
+  --gold-dark: #fb641b;
+  /* Vibrant Orange Accent */
+  --page-bg: #f1f3f6;
+  /* Fresh Light Gray-Blue Canvas */
   --card-bg: #ffffff;
   /* Crisp White Card Background */
-  --text-dark: #141414;
-  /* Charcoal Primary Text */
-  --text-muted: #6b7280;
+  --text-dark: #111827;
+  /* Clean Dark Slate Text */
+  --text-muted: #64748b;
   /* Secondary Subtext */
-  --border-light: rgba(212, 160, 36, 0.25);
-  --border-subtle: #e5e7eb;
-  --whatsapp-green: #2f6b50;
+  --border-light: rgba(40, 116, 240, 0.2);
+  --border-subtle: #e2e8f0;
+  --whatsapp-green: #16a34a;
   --font-serif: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-royal: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
