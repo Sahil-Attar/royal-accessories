@@ -516,7 +516,33 @@ a {
   color: #ffffff;
 }
 
-/* ---------- SHOP BY CATEGORY (5-col) ---------- */
+/* ---------- SHOP BY CATEGORY (Auto-Scrolling Carousel) ---------- */
+@keyframes rmCatMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.rm-cat-carousel {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.rm-cat-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: rmCatMarquee 26s linear infinite;
+}
+
+.rm-cat-carousel:hover .rm-cat-track {
+  animation-play-state: paused;
+}
+
 .rm-cat-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -532,6 +558,8 @@ a {
   color: #ffffff;
   transition: transform 0.2s, box-shadow 0.2s;
   min-height: 278px;
+  width: 224px;
+  flex-shrink: 0;
 }
 
 .rm-cat-card:hover {
