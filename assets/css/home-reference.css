@@ -526,14 +526,14 @@ a {
 }
 
 .rm-cat-card {
-  border-radius: 14px;
+  border-radius: 10px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   color: #ffffff;
   transition: transform 0.2s, box-shadow 0.2s;
-  min-height: 295px;
+  min-height: 235px;
 }
 
 .rm-cat-card:nth-child(5) {
@@ -549,14 +549,14 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 14px 16px;
+  padding: 6px 12px 12px;
 }
 
 .rm-cat-img-wrap img {
   width: 100%;
-  height: 205px;
+  height: 150px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 7px;
   display: block;
 }
 
