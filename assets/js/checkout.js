@@ -533,7 +533,7 @@ async function placeOrder(event) {
     }
 
     // Open WhatsApp
-    const waPhone = typeof WHATSAPP_PHONE !== "undefined" ? WHATSAPP_PHONE : "918329737521";
+    const waPhone = typeof WHATSAPP_PHONE !== "undefined" ? WHATSAPP_PHONE : "919096594568";
     const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(waMessage)}`;
     window.open(waUrl, '_blank');
 

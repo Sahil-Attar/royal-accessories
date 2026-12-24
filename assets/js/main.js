@@ -5,7 +5,7 @@ const COUPON_KEY = "aurelia_coupon";
 const SHIPPING_FEE = 70;
 
 // Scent Aura X WhatsApp business phone number
-const WHATSAPP_PHONE = "918329737521";
+const WHATSAPP_PHONE = "919096594568";
 
 // Predefined coupons
 const VALID_COUPONS = {
