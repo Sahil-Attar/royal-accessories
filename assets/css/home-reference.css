@@ -516,13 +516,12 @@ a {
   color: #ffffff;
 }
 
-/* ---------- SHOP BY CATEGORY (4 on Row 1, 2 centered on Row 2) ---------- */
+/* ---------- SHOP BY CATEGORY (4 on Row 1, 2 centered on Row 2, full width) ---------- */
 .rm-cat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  max-width: 1080px;
-  margin: 0 auto;
+  gap: 18px;
+  width: 100%;
 }
 
 .rm-cat-card {
