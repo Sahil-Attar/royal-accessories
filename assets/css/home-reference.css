@@ -352,12 +352,29 @@ a {
   overflow: hidden;
 }
 
+.rm-hero-eyebrow,
+.rm-hero-title {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.rm-hero-eyebrow.is-switching,
+.rm-hero-title.is-switching {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
 .rm-hero-right img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   max-height: 390px;
   display: block;
+  transition: opacity 0.45s ease, transform 0.55s ease;
+}
+
+.rm-hero-right img.is-switching {
+  opacity: 0;
+  transform: scale(1.03);
 }
 
 .rm-hero-dots {

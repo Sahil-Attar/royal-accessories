@@ -415,21 +415,40 @@
 
     let currentSlide = 0;
     let heroTimer = null;
+    let isSliding = false;
 
     function showSlide(i) {
-      currentSlide = (i + HERO_SLIDES.length) % HERO_SLIDES.length;
+      if (isSliding) return;
+      const nextIndex = (i + HERO_SLIDES.length) % HERO_SLIDES.length;
+      if (nextIndex === currentSlide) return;
+
+      isSliding = true;
+      currentSlide = nextIndex;
       const s = HERO_SLIDES[currentSlide];
-      document.getElementById("hero-eyebrow").textContent = s.eyebrow;
-      document.getElementById("hero-title").innerHTML = s.title;
+      const eyebrow = document.getElementById("hero-eyebrow");
+      const title = document.getElementById("hero-title");
       const img = document.getElementById("hero-image");
-      img.src = s.image;
-      img.alt = s.alt;
+
+      eyebrow.classList.add("is-switching");
+      title.classList.add("is-switching");
+      img.classList.add("is-switching");
       document.querySelectorAll(".rm-hero-dot").forEach((d, idx) => d.classList.toggle("active", idx === currentSlide));
+
+      setTimeout(() => {
+        eyebrow.textContent = s.eyebrow;
+        title.innerHTML = s.title;
+        img.src = s.image;
+        img.alt = s.alt;
+        eyebrow.classList.remove("is-switching");
+        title.classList.remove("is-switching");
+        img.classList.remove("is-switching");
+        isSliding = false;
+      }, 320);
     }
 
     function startHeroAuto() {
       stopHeroAuto();
-      heroTimer = setInterval(() => showSlide(currentSlide + 1), 4000);
+      heroTimer = setInterval(() => showSlide(currentSlide + 1), 6000);
     }
 
     function stopHeroAuto() {
