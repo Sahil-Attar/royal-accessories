@@ -95,10 +95,10 @@ function renderCheckoutSummary() {
         const product = typeof getProductById === "function" ? getProductById(item.id) : null;
         const variation = typeof getProductVariation === "function" ? getProductVariation(item.id, item.variationId || "3ml") : null;
 
-        const prodName = (product && product.name) ? product.name : (item.name || "Attar Fragrance");
+        const prodName = (product && product.name) ? product.name : (item.name || "Mobile Accessory");
         const varName = (variation && variation.name) ? variation.name : (item.variationName || item.variationId || "3ml");
         const unitPrice = getItemUnitPrice(item);
-        const prodImg = (product && product.imageUrl) ? product.imageUrl : (item.imageUrl || "assets/images/prod-oud-royal.jpg");
+        const prodImg = (product && product.imageUrl) ? product.imageUrl : (item.imageUrl || "assets/images/cat-covers.jpg");
         const qty = Math.max(1, parseInt(item.quantity, 10) || 1);
         const lineTotal = unitPrice * qty;
 

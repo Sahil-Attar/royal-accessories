@@ -16,30 +16,23 @@
   <!-- ==========================================
        HEADER (Fresh Trust Blue + White Category Bar)
        ========================================== -->
-  <header class="rm-header">
+    <header class="rm-header">
     <div class="rm-container">
-      <!-- Row 1: Text Logo, White Search, Actions -->
       <div class="rm-header-top">
         <a href="index.html" class="rm-brand" aria-label="Royal Accessories Home">
           <span class="rm-brand-name">Royal Accessories<span class="rm-brand-dot">.</span></span>
           <span class="rm-brand-sub">Mobile &amp; <span>Tech Store</span></span>
         </a>
-
         <div class="rm-search-wrap">
-          <svg class="rm-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="rm-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="search" id="rm-search-input" class="rm-search-input"
-            placeholder="Search covers, earbuds, chargers" aria-label="Search accessories" />
+          <input type="search" id="rm-search-input" class="rm-search-input" placeholder="Search covers, earbuds, chargers" aria-label="Search accessories" />
         </div>
-
         <div class="rm-header-actions">
-
           <a href="cart.html" class="rm-cart-link" aria-label="Shopping Cart">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="9" cy="21" r="1"></circle>
               <circle cx="20" cy="21" r="1"></circle>
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
@@ -49,8 +42,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Row 2: Crisp White Category Pill Bar -->
     <div class="rm-cat-bar-wrap">
       <div class="rm-container">
         <nav class="rm-cat-bar" aria-label="Product categories">
@@ -273,7 +264,7 @@
   <!-- ==========================================
        FOOTER (Clean Slate Navy with 2 CTA Banners)
        ========================================== -->
-  <footer class="rm-footer">
+    <footer class="rm-footer">
     <div class="rm-container">
       <div class="rm-footer-cols">
         <div>
@@ -281,7 +272,6 @@
           <p class="rm-footer-about">Mobile accessories, repairing, chargers, covers and headphones. Honest prices, cash on delivery, order on WhatsApp.</p>
           <p class="rm-footer-about" style="color:#e2e8f0;">All products carry a 7-day replacement.</p>
         </div>
-
         <div>
           <h3 class="rm-footer-heading">Categories</h3>
           <ul class="rm-footer-list">
@@ -293,23 +283,20 @@
             <li><a href="other-tech.html">Other Tech</a></li>
           </ul>
         </div>
-
         <div>
-          <h3 class="rm-footer-heading">Ordering</h3>
+          <h3 class="rm-footer-heading">Pages</h3>
           <ul class="rm-footer-list">
+            <li><a href="index.html">Home</a></li>
             <li><a href="shop.html">All Products</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="https://wa.me/919096594568" target="_blank" rel="noopener">Order on WhatsApp</a></li>
-            <li><a href="tel:+919096594568">Call +91 90965 94568</a></li>
             <li><a href="cart.html">View Cart</a></li>
           </ul>
         </div>
       </div>
-
       <div class="rm-footer-bottom">
         <span>&copy; <span id="current-year">2026</span> Royal Accessories. Prices include GST &middot; Order confirmation on WhatsApp</span>
-                <span style="display:flex;gap:14px;"><a href="privacy-policy.html" style="color:#e2e8f0;">Privacy Policy</a><a href="terms.html" style="color:#e2e8f0;">Terms &amp; Conditions</a></span>
+        <span style="display:flex;gap:14px;"><a href="privacy-policy.html" style="color:#e2e8f0;">Privacy Policy</a><a href="terms.html" style="color:#e2e8f0;">Terms &amp; Conditions</a></span>
         <span>BEST QUALITY &middot; BEST SERVICE &middot; TRUSTED SHOP</span>
       </div>
     </div>
@@ -339,25 +326,7 @@
       }
     ];
 
-    const CATALOG = [
-      { id: "p1", brand: "SPIGEN", name: "Spigen Ultra Hybrid Clear Case &mdash; iPhone 15", category: "covers", price: 1299, mrp: 2499, discount: "48% OFF", rating: "4.5", reviews: "1284", image: "assets/images/prod-clear-case.jpg", deal: false, best: true },
-      { id: "p2", brand: "RINGKE", name: "Silicone Protective Case &mdash; Combo Pack", category: "covers", price: 899, mrp: 1699, discount: "47% OFF", rating: "4.3", reviews: "2040", image: "assets/images/cat-covers.jpg", deal: true, best: false },
-      { id: "p3", brand: "BOAT", name: "boAt Airdopes 191G ANC Earbuds", category: "earbuds", price: 1799, mrp: 3990, discount: "55% OFF", rating: "4.3", reviews: "3120", image: "assets/images/prod-white-earbuds.jpg", deal: false, best: true },
-      { id: "p4", brand: "NOISE", name: "Noise Buds VS104 TWS Earbuds", category: "earbuds", price: 1299, mrp: 2999, discount: "57% OFF", rating: "4.1", reviews: "5891", image: "assets/images/prod-black-earbuds.jpg", deal: true, best: false },
-      { id: "p5", brand: "ONEPLUS", name: "OnePlus Buds 3 Wireless Earbuds", category: "earbuds", price: 3499, mrp: 5499, discount: "36% OFF", rating: "4.6", reviews: "741", image: "assets/images/cat-earbuds.jpg", deal: false, best: false },
-      { id: "p6", brand: "BOAT", name: "boAt Rockerz 255 Pro+ Neckband", category: "earbands", price: 899, mrp: 1990, discount: "55% OFF", rating: "4.2", reviews: "4120", image: "assets/images/cat-earbands.jpg", deal: false, best: true },
-      { id: "p7", brand: "REALME", name: "realme Buds Wireless 3 Neckband", category: "earbands", price: 1299, mrp: 2499, discount: "48% OFF", rating: "4.3", reviews: "1870", image: "assets/images/cat-earbands.jpg", deal: true, best: false },
-      { id: "p8", brand: "NOISE", name: "Noise ColorFit Pro 5 AMOLED Smart Watch", category: "watches", price: 1899, mrp: 4999, discount: "62% OFF", rating: "4.4", reviews: "9210", image: "assets/images/hero-smartwatch.jpg", deal: false, best: true },
-      { id: "p9", brand: "BOAT", name: "boAt Wave Sigma Rugged Smart Watch", category: "watches", price: 2199, mrp: 5999, discount: "63% OFF", rating: "4.3", reviews: "1304", image: "assets/images/prod-rugged-watch.jpg", deal: false, best: false },
-      { id: "p10", brand: "ANKER", name: "Anker 65W GaN Fast Charger", category: "chargers", price: 2499, mrp: 3999, discount: "38% OFF", rating: "4.6", reviews: "3380", image: "assets/images/cat-chargers.jpg", deal: false, best: true },
-      { id: "p11", brand: "PORTRONICS", name: "Portronics 15W Wireless Charging Pad", category: "chargers", price: 1099, mrp: 1999, discount: "45% OFF", rating: "4.2", reviews: "2785", image: "assets/images/prod-wireless-pad.jpg", deal: true, best: false },
-      { id: "p12", brand: "ROYAL", name: "Ultra Clear MagSafe Bumper Case", category: "covers", price: 799, mrp: 1499, discount: "47% OFF", rating: "4.4", reviews: "910", image: "assets/images/prod-clear-case.jpg", deal: false, best: false }
-    ];
-
-    function waOrderLink(p) {
-      const msg = `Hi ROYAL Mobile Accessories, I want to order: ${p.name} (&#8377;${p.price.toLocaleString('en-IN')}). Please share delivery details.`;
-      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-    }
+    const CATALOG = ROYAL_CATALOG;
 
     function cardHTML(p) {
       return royalCardHTML(p);

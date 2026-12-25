@@ -1,18 +1,18 @@
 // Shared functionality across all pages
 
-const CART_KEY = "aurelia_cart";
-const COUPON_KEY = "aurelia_coupon";
+const CART_KEY = "royal_cart";
+const COUPON_KEY = "royal_coupon";
 const SHIPPING_FEE = 70;
 
-// Scent Aura X WhatsApp business phone number
+// Royal Accessories WhatsApp business phone number
 const WHATSAPP_PHONE = "919096594568";
 
 // Predefined coupons
 const VALID_COUPONS = {
-    "AURELIA10": { type: "percent", value: 10, label: "10% Off" },
-    "SCENT10": { type: "percent", value: 10, label: "10% Off" },
+    "ROYAL10": { type: "percent", value: 10, label: "10% Off" },
+    "TECH10": { type: "percent", value: 10, label: "10% Off" },
     "WELCOME50": { type: "flat", value: 50, label: "₹50 Off" },
-    "ATTAR50": { type: "flat", value: 50, label: "₹50 Off" }
+    "ROYAL50": { type: "flat", value: 50, label: "₹50 Off" }
 };
 
 // Format currency
@@ -71,8 +71,8 @@ function addToCartWithQty(productId, variationId, qty) {
     const safeVarId = variation ? variation.id : (variationId || "3ml");
     const safeVarName = variation ? variation.name : safeVarId;
     const safePrice = variation ? variation.price : (product && product.variations ? product.variations[0].price : 99);
-    const safeName = product ? product.name : "Attar Fragrance";
-    const safeImg = (product && product.imageUrl) ? product.imageUrl : "assets/images/prod-oud-royal.jpg";
+    const safeName = product ? product.name : "Mobile Accessory";
+    const safeImg = (product && product.imageUrl) ? product.imageUrl : "assets/images/cat-covers.jpg";
     const cartItemId = `${productId}_${safeVarId}`;
 
     const existingIndex = cart.findIndex(item =>
@@ -172,9 +172,9 @@ function showAddedToCartModal(cartItems) {
             const varText = item.variationName || item.variationId || "3ml";
             itemsHtml += `
                 <div class="cart-modal-item">
-                    <img src="${item.imageUrl || 'assets/images/prod-oud-royal.jpg'}" alt="${item.name || 'Product'}" class="cart-modal-item-img">
+                    <img src="${item.imageUrl || 'assets/images/cat-covers.jpg'}" alt="${item.name || 'Product'}" class="cart-modal-item-img">
                     <div class="cart-modal-item-info">
-                        <div class="cart-modal-item-name">${item.name || 'Attar'}</div>
+                        <div class="cart-modal-item-name">${item.name || 'Accessory'}</div>
                         <div class="cart-modal-item-meta">${varText} &bull; Qty: ${itemQty}</div>
                     </div>
                     <div class="cart-modal-item-price">${formatCurrency(itemPrice)}</div>

@@ -20,7 +20,7 @@ function addRoyalToCart(productId, btn) {
   const p = ROYAL_CATALOG.find(item => item.id === productId);
   if (!p) return;
 
-  const key = (typeof CART_KEY !== "undefined") ? CART_KEY : "aurelia_cart";
+  const key = (typeof CART_KEY !== "undefined") ? CART_KEY : "royal_cart";
   const cart = JSON.parse(localStorage.getItem(key)) || [];
   const cartItemId = `${p.id}_std`;
   const existing = cart.find(i => i.cartItemId === cartItemId || i.id === p.id);

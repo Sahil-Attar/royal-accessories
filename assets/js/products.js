@@ -4,9 +4,9 @@ let isProductsLoaded = true;
 
 // Helper to convert Google Drive sharing links, Dropbox links, etc. into direct embeddable image URLs
 function formatProductImageUrl(url) {
-    if (!url || typeof url !== 'string') return "assets/images/prod-oud-royal.jpg";
+    if (!url || typeof url !== 'string') return "assets/images/cat-covers.jpg";
     let trimmed = url.trim();
-    if (!trimmed) return "assets/images/prod-oud-royal.jpg";
+    if (!trimmed) return "assets/images/cat-covers.jpg";
 
     // Extract Google Drive ID if present
     const driveMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || 

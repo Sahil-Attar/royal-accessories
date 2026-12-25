@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Discover Scent Aura X curated attar combos. Explore 2 Combo and 3 Combo packs featuring our finest luxury roll-on fragrances." />
-  <title>Combos &amp; Bundle Packs | Scent Aura X</title>
+    content="Discover Royal Accessories curated accessory combos. Explore 2 Combo and 3 Combo packs featuring our finest luxury roll-on accessorys." />
+  <title>Combos &amp; Bundle Packs | Royal Accessories</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -47,53 +47,50 @@
       text-transform: uppercase;
     }
   </style>
+  <link rel="stylesheet" href="assets/css/home-reference.css">
 </head>
 
 <body>
   <!-- ==========================================
        SECTION 1: HEADER AND NAVIGATION
        ========================================== -->
-  <header class="site-header">
-    <div class="header-container">
-      <!-- Logo / Brand Wordmark -->
-      <a href="index.html" class="brand-wrapper" aria-label="Scent Aura X Home">
-        <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="brand-logo-img" />
-        <div class="brand-text-block">
-          <span class="brand-title">ROYAL</span>
-          <span class="brand-tagline">MOBILE ACCESSORIES</span>
-        </div>
-      </a>
-
-      <!-- Center Desktop Links -->
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="shop.html">Shop</a></li>
-        <li><a href="combos.html" class="active">Combos</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-
-      <!-- Right Header Actions (Cart, Mobile Toggle) -->
-      <div class="header-actions">
-        <a href="cart.html" class="header-icon-btn position-relative" aria-label="Shopping Cart">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          <span id="cart-count-badge" class="cart-counter">0</span>
+    <header class="rm-header">
+    <div class="rm-container">
+      <div class="rm-header-top">
+        <a href="index.html" class="rm-brand" aria-label="Royal Accessories Home">
+          <span class="rm-brand-name">Royal Accessories<span class="rm-brand-dot">.</span></span>
+          <span class="rm-brand-sub">Mobile &amp; <span>Tech Store</span></span>
         </a>
-
-        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle-btn"
-          aria-label="Open mobile navigation menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+        <div class="rm-search-wrap">
+          <svg class="rm-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-        </button>
+          <input type="search" id="rm-search-input" class="rm-search-input" placeholder="Search covers, earbuds, chargers" aria-label="Search accessories" />
+        </div>
+        <div class="rm-header-actions">
+          <a href="cart.html" class="rm-cart-link" aria-label="Shopping Cart">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span id="cart-count-badge" class="rm-cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="rm-cat-bar-wrap">
+      <div class="rm-container">
+        <nav class="rm-cat-bar" aria-label="Product categories">
+          <a href="index.html" class="rm-pill">Home</a>
+          <a href="covers.html" class="rm-pill">Covers</a>
+          <a href="earbuds.html" class="rm-pill">Earbuds</a>
+          <a href="earbands.html" class="rm-pill">Ear Bands</a>
+          <a href="watches.html" class="rm-pill">Watches</a>
+          <a href="chargers.html" class="rm-pill">Chargers</a>
+          <a href="other-tech.html" class="rm-pill">Other Tech</a>
+        </nav>
       </div>
     </div>
   </header>
@@ -104,7 +101,7 @@
       <div class="mobile-nav-header">
         <div class="d-flex align-items-center gap-2">
           <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="brand-logo-img" />
-          <span class="brand-title" style="font-size: 1.05rem;">SCENT AURA X</span>
+          <span class="brand-title" style="font-size: 1.05rem;">Royal Accessories</span>
         </div>
         <button type="button" class="mobile-nav-close" id="mobile-nav-close-btn"
           aria-label="Close navigation menu">&times;</button>
@@ -129,8 +126,8 @@
   <section class="py-5"
     style="background-color: var(--primary-dark); color: #fff; text-align: center; position: relative;">
     <div class="container py-4">
-      <span class="section-label-gold" style="color: var(--gold-accent);">CURATED FRAGRANCE SETS</span>
-      <h1 class="font-serif mt-2 mb-3" style="font-size: clamp(2.2rem, 4vw, 3.2rem); color: #fff;">Attar Combos &amp;
+      <span class="section-label-gold" style="color: var(--gold-accent);">CURATED accessory SETS</span>
+      <h1 class="font-serif mt-2 mb-3" style="font-size: clamp(2.2rem, 4vw, 3.2rem); color: #fff;">accessory Combos &amp;
         Value Packs</h1>
       <p class="mx-auto" style="max-width: 640px; color: #D3DDD8; font-size: 1rem; line-height: 1.65;">
         Discover pairs and trios specially curated to complement each other. Experience multiple signature notes at
@@ -170,9 +167,8 @@
       <div class="row g-4 text-center">
         <div class="col-md-4">
           <div class="p-3">
-            <h4 class="font-serif" style="color: var(--primary-dark); font-size: 1.25rem;">Curated Harmony</h4>
-            <p class="text-muted small mb-0 mt-2">Every combo pairs complementary notes — from refreshing daytime musks
-              to regal evening ouds.</p>
+            <h4 class="font-serif" style="color: var(--primary-dark); font-size: 1.25rem;">Curated Bundles</h4>
+            <p class="text-muted small mb-0 mt-2">Every combo pairs everyday essentials &mdash; from protective cases to fast chargers and earbuds.</p>
           </div>
         </div>
         <div class="col-md-4">
@@ -184,9 +180,8 @@
         </div>
         <div class="col-md-4">
           <div class="p-3">
-            <h4 class="font-serif" style="color: var(--primary-dark); font-size: 1.25rem;">100% Pure Attar Oils</h4>
-            <p class="text-muted small mb-0 mt-2">Alcohol-free pure perfume oils in smooth roll-on bottles crafted for
-              all-day staying power.</p>
+            <h4 class="font-serif" style="color: var(--primary-dark); font-size: 1.25rem;">Quality Guaranteed</h4>
+            <p class="text-muted small mb-0 mt-2">Every accessory is checked before dispatch and backed by our 7-day replacement guarantee.</p>
           </div>
         </div>
       </div>
@@ -196,94 +191,40 @@
   <!-- ==========================================
        FOOTER
        ========================================== -->
-  <footer id="footer-contact" class="site-footer">
-    <div class="footer-container">
-      <div class="footer-grid">
-        <!-- Col 1: Brand & Wordmark -->
+    <footer class="rm-footer">
+    <div class="rm-container">
+      <div class="rm-footer-cols">
         <div>
-          <div class="d-flex align-items-center gap-2 mb-3">
-            <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="brand-logo-img" />
-            <span class="brand-title" style="font-size: 1.15rem;">SCENT AURA X</span>
-          </div>
-          <div class="brand-tagline mb-3" style="font-size: 0.65rem;">PURE FRAGRANCE, LASTING IMPRESSION</div>
-          <p style="font-size: 0.84rem; color: #9A958A; line-height: 1.6; max-width: 280px;">
-            Handcrafted artisanal attar oils made with the finest natural extracts, pure distillation, and zero alcohol.
-          </p>
+          <div class="rm-footer-text-logo">Royal Accessories<span>.</span></div>
+          <p class="rm-footer-about">Mobile accessories, repairing, chargers, covers and headphones. Honest prices, cash on delivery, order on WhatsApp.</p>
+          <p class="rm-footer-about" style="color:#e2e8f0;">All products carry a 7-day replacement.</p>
         </div>
-
-        <!-- Col 2: Quick Links -->
         <div>
-          <h4 class="footer-col-title">Quick Links</h4>
-          <ul class="footer-links-list">
+          <h3 class="rm-footer-heading">Categories</h3>
+          <ul class="rm-footer-list">
+            <li><a href="covers.html">Mobile Covers</a></li>
+            <li><a href="earbuds.html">Earbuds</a></li>
+            <li><a href="earbands.html">Ear Bands</a></li>
+            <li><a href="watches.html">Smart Watches</a></li>
+            <li><a href="chargers.html">Chargers</a></li>
+            <li><a href="other-tech.html">Other Tech</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rm-footer-heading">Pages</h3>
+          <ul class="rm-footer-list">
             <li><a href="index.html">Home</a></li>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="combos.html">Combos</a></li>
+            <li><a href="shop.html">All Products</a></li>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 3: Customer Care -->
-        <div>
-          <h4 class="footer-col-title">Customer Care</h4>
-          <ul class="footer-links-list">
-            <li><a href="shipping-policy.html">Shipping Policy</a></li>
-            <li><a href="refund-policy.html">Returns &amp; Refund Policy</a></li>
-            <li><a href="contact.html#faq">FAQs</a></li>
             <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">View Cart</a></li>
           </ul>
-        </div>
-
-        <!-- Col 4: Get in Touch & WhatsApp -->
-        <div>
-          <h4 class="footer-col-title">Get in Touch</h4>
-          <a href="mailto:scentaurax@gmail.com" class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-            </svg>
-            <span>scentaurax@gmail.com</span>
-          </a>
-          <a href="https://wa.me/919096594568" target="_blank" rel="noopener noreferrer" class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
-              <path
-                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.974.551 1.834.814 2.8.814 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.586-5.766-5.772-5.766zm6.819 5.767c-.001 3.766-3.054 6.819-6.819 6.819-1.157 0-2.29-.296-3.29-.861l-3.663.96 1.002-3.666c-.633-1.042-.969-2.247-.968-3.252.001-3.766 3.054-6.819 6.819-6.819 3.765 0 6.819 3.053 6.819 6.819z" />
-            </svg>
-            <span>WhatsApp: +91 90965 94568</span>
-          </a>
-          <div class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>All Over India Delivery</span>
-          </div>
-        </div>
-
-        <!-- Col 5: Follow Us -->
-        <div>
-          <h4 class="footer-col-title">Follow Us</h4>
-          <div class="footer-social-icons">
-            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer" class="footer-social-icon" aria-label="Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-          </div>
         </div>
       </div>
-
-      <div class="footer-bottom-bar">
-        <span>&copy; <span id="current-year">2026</span> Scent Aura X. All Rights Reserved.</span>
-        <div>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms &amp; Conditions</a>
-        </div>
+      <div class="rm-footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Royal Accessories. Prices include GST &middot; Order confirmation on WhatsApp</span>
+        <span style="display:flex;gap:14px;"><a href="privacy-policy.html" style="color:#e2e8f0;">Privacy Policy</a><a href="terms.html" style="color:#e2e8f0;">Terms &amp; Conditions</a></span>
+        <span>BEST QUALITY &middot; BEST SERVICE &middot; TRUSTED SHOP</span>
       </div>
     </div>
   </footer>
@@ -319,10 +260,10 @@
           const badgeLabel = product.label || (product.comboType === "3-combo" ? "3 Combo" : "2 Combo");
 
           const card = `
-                  <div class="attar-product-card">
+                  <div class="accessory-product-card">
                     <span class="card-badge-bestseller" style="background-color: var(--primary-dark); color: var(--gold-accent); border: 1px solid rgba(197, 160, 89, 0.4);">${badgeLabel}</span>
                     <a href="product.html?id=${product.id}" class="product-img-wrap" aria-label="${product.name}">
-                      <img src="${product.imageUrl}" alt="${product.name}" onerror="this.onerror=null;this.src='assets/images/prod-oud-royal.jpg';">
+                      <img src="${product.imageUrl}" alt="${product.name}" onerror="this.onerror=null;this.src='assets/images/cat-covers.jpg';">
                     </a>
                     <div class="product-card-details">
                       <div class="product-item-meta-row">

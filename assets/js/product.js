@@ -12,11 +12,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.getElementById('product-container').style.display = 'block';
 
         // Update document title
-        document.title = `${product.name} | Scent Aura X`;
+        document.title = `${product.name} | Royal Accessories`;
 
         // Populate static details
         document.getElementById('product-name').textContent = product.name;
-        document.getElementById('product-category').textContent = (product.category || "ATTAR COLLECTION").toUpperCase();
+        document.getElementById('product-category').textContent = (product.category || "accessory collection").toUpperCase();
         document.getElementById('product-description').textContent = product.description;
 
         const subtextEl = document.getElementById('product-subtext');
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const galleryImages = (product.images && product.images.length > 0)
             ? product.images
-            : (product.imageUrl ? [product.imageUrl] : ['assets/images/prod-oud-royal.jpg']);
+            : (product.imageUrl ? [product.imageUrl] : ['assets/images/cat-covers.jpg']);
 
         let currentImageIndex = 0;
 
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             imgEl.referrerPolicy = "no-referrer";
             imgEl.onerror = function () {
                 this.onerror = null;
-                this.src = 'assets/images/prod-oud-royal.jpg';
+                this.src = 'assets/images/cat-covers.jpg';
             };
             imgEl.src = galleryImages[0];
             imgEl.alt = product.name;
@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     try {
                         await navigator.share({
                             title: product.name,
-                            text: `Check out ${product.name} at Scent Aura X`,
+                            text: `Check out ${product.name} at Royal Accessories`,
                             url: window.location.href
                         });
                     } catch (e) { }
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     thumbImg.referrerPolicy = "no-referrer";
                     thumbImg.onerror = function () {
                         this.onerror = null;
-                        this.src = 'assets/images/prod-oud-royal.jpg';
+                        this.src = 'assets/images/cat-covers.jpg';
                     };
 
                     thumbBtn.appendChild(thumbImg);

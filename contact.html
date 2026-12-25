@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,16 +8,27 @@
   <link rel="stylesheet" href="assets/css/home-reference.css">
 </head>
 <body class="rm-home">
-  <header class="rm-header">
+    <header class="rm-header">
     <div class="rm-container">
       <div class="rm-header-top">
         <a href="index.html" class="rm-brand" aria-label="Royal Accessories Home">
           <span class="rm-brand-name">Royal Accessories<span class="rm-brand-dot">.</span></span>
           <span class="rm-brand-sub">Mobile &amp; <span>Tech Store</span></span>
         </a>
+        <div class="rm-search-wrap">
+          <svg class="rm-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="rm-search-input" class="rm-search-input" placeholder="Search covers, earbuds, chargers" aria-label="Search accessories" />
+        </div>
         <div class="rm-header-actions">
           <a href="cart.html" class="rm-cart-link" aria-label="Shopping Cart">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
             <span id="cart-count-badge" class="rm-cart-badge">0</span>
           </a>
         </div>
@@ -25,7 +36,7 @@
     </div>
     <div class="rm-cat-bar-wrap">
       <div class="rm-container">
-        <nav class="rm-cat-bar" aria-label="Navigation">
+        <nav class="rm-cat-bar" aria-label="Product categories">
           <a href="index.html" class="rm-pill">Home</a>
           <a href="covers.html" class="rm-pill">Covers</a>
           <a href="earbuds.html" class="rm-pill">Earbuds</a>
@@ -75,12 +86,13 @@
     </section>
   </main>
 
-  <footer class="rm-footer">
+    <footer class="rm-footer">
     <div class="rm-container">
       <div class="rm-footer-cols">
         <div>
           <div class="rm-footer-text-logo">Royal Accessories<span>.</span></div>
           <p class="rm-footer-about">Mobile accessories, repairing, chargers, covers and headphones. Honest prices, cash on delivery, order on WhatsApp.</p>
+          <p class="rm-footer-about" style="color:#e2e8f0;">All products carry a 7-day replacement.</p>
         </div>
         <div>
           <h3 class="rm-footer-heading">Categories</h3>
@@ -106,7 +118,7 @@
       </div>
       <div class="rm-footer-bottom">
         <span>&copy; <span id="current-year">2026</span> Royal Accessories. Prices include GST &middot; Order confirmation on WhatsApp</span>
-                <span style="display:flex;gap:14px;"><a href="privacy-policy.html" style="color:#e2e8f0;">Privacy Policy</a><a href="terms.html" style="color:#e2e8f0;">Terms &amp; Conditions</a></span>
+        <span style="display:flex;gap:14px;"><a href="privacy-policy.html" style="color:#e2e8f0;">Privacy Policy</a><a href="terms.html" style="color:#e2e8f0;">Terms &amp; Conditions</a></span>
         <span>BEST QUALITY &middot; BEST SERVICE &middot; TRUSTED SHOP</span>
       </div>
     </div>

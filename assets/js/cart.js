@@ -24,10 +24,10 @@ function renderCart() {
         const product = getProductById(item.id);
         const variation = getProductVariation(item.id, item.variationId);
 
-        const prodName = (product && product.name) ? product.name : (item.name || "Attar Fragrance");
+        const prodName = (product && product.name) ? product.name : (item.name || "Mobile Accessory");
         const varName = (variation && variation.name) ? variation.name : (item.variationName || item.variationId || "3ml");
         const parsedItemPrice = parseFloat(item.price);
-        const prodImg = (product && product.imageUrl) ? product.imageUrl : (item.imageUrl || "assets/images/prod-oud-royal.jpg");
+        const prodImg = (product && product.imageUrl) ? product.imageUrl : (item.imageUrl || "assets/images/cat-covers.jpg");
         const qty = Math.min(20, Math.max(1, parseInt(item.quantity) || 1));
         const lineTotal = (variation && typeof getTieredLineTotal === 'function')
             ? getTieredLineTotal(variation, qty)
