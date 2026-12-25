@@ -66,6 +66,10 @@
           <div class="rm-hero-left">
             <div id="hero-eyebrow" class="rm-hero-eyebrow">SMARTWATCH DAYS</div>
             <h1 id="hero-title" class="rm-hero-title">AMOLED watches<br>from <span class="rm-accent-text">&#8377;1,899</span><br>this week</h1>
+            <a id="hero-cta" href="watches.html" class="rm-hero-cta-btn">
+              <span>Buy Now</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
             <div class="rm-hero-arrows">
               <button type="button" class="rm-arrow-btn" id="hero-prev" aria-label="Previous slide">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -308,19 +312,22 @@
         eyebrow: "SMARTWATCH DAYS",
         title: 'AMOLED watches<br>from <span class="rm-accent-text">&#8377;1,899</span><br>this week',
         image: "assets/images/hero-smartwatch.jpg",
-        alt: "AMOLED Smart Watch"
+        alt: "AMOLED Smart Watch",
+        link: "watches.html"
       },
       {
         eyebrow: "WIRELESS AUDIO",
         title: 'TWS Earbuds<br>starting <span class="rm-accent-text">&#8377;1,299</span><br>with deep bass',
         image: "assets/images/cat-earbuds.jpg",
-        alt: "Wireless TWS Earbuds"
+        alt: "Wireless TWS Earbuds",
+        link: "earbuds.html"
       },
       {
         eyebrow: "FAST CHARGING",
         title: '65W GaN Chargers<br>from <span class="rm-accent-text">&#8377;1,099</span><br>safe &amp; rapid',
         image: "assets/images/cat-chargers.jpg",
-        alt: "Fast GaN Charger"
+        alt: "Fast GaN Charger",
+        link: "chargers.html"
       }
     ];
 
@@ -344,20 +351,24 @@
       const s = HERO_SLIDES[currentSlide];
       const eyebrow = document.getElementById("hero-eyebrow");
       const title = document.getElementById("hero-title");
+      const cta = document.getElementById("hero-cta");
       const img = document.getElementById("hero-image");
 
       eyebrow.classList.add("is-switching");
       title.classList.add("is-switching");
+      if (cta) cta.classList.add("is-switching");
       img.classList.add("is-switching");
       document.querySelectorAll(".rm-hero-dot").forEach((d, idx) => d.classList.toggle("active", idx === currentSlide));
 
       setTimeout(() => {
         eyebrow.textContent = s.eyebrow;
         title.innerHTML = s.title;
+        if (cta) cta.href = s.link;
         img.src = s.image;
         img.alt = s.alt;
         eyebrow.classList.remove("is-switching");
         title.classList.remove("is-switching");
+        if (cta) cta.classList.remove("is-switching");
         img.classList.remove("is-switching");
         const bar = document.getElementById("hero-progress-bar");
         if (bar) {
