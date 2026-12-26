@@ -14,6 +14,7 @@
       align-items: start;
     }
     .sp-img-box {
+      position: relative;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
@@ -28,6 +29,45 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: opacity 0.25s ease;
+    }
+    .sp-slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .sp-slide-prev { left: 10px; }
+    .sp-slide-next { right: 10px; }
+    .sp-thumbs {
+      display: none;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .sp-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+    .sp-thumb.active {
+      border-color: #2874f0;
     }
     .sp-brand {
       font-size: 0.78rem;
@@ -204,8 +244,13 @@
             <a href="index.html">Home</a> <span>/</span> <span>Product</span>
           </div>
           <div class="sp-grid">
-            <div class="sp-img-box">
-              <img id="sp-img" src="assets/images/cat-covers.jpg" alt="Product" />
+            <div>
+              <div class="sp-img-box">
+                <button type="button" class="sp-slide-btn sp-slide-prev" id="sp-slide-prev" aria-label="Previous image">&lsaquo;</button>
+                <img id="sp-img" src="assets/images/cat-covers.jpg" alt="Product" />
+                <button type="button" class="sp-slide-btn sp-slide-next" id="sp-slide-next" aria-label="Next image">&rsaquo;</button>
+              </div>
+              <div class="sp-thumbs" id="sp-thumbs"></div>
             </div>
             <div>
               <div class="sp-brand" id="sp-brand">BRAND</div>
@@ -306,56 +351,97 @@
   <script src="assets/js/catalog.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get("id") || "p1";
-      const prod = ROYAL_CATALOG.find(p => p.id === id) || ROYAL_CATALOG[0];
-      const catPage = ROYAL_CAT_PAGE_MAP[prod.category] || "shop.html";
+      const renderProductPage = () => {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id") || (ROYAL_CATALOG[0] ? ROYAL_CATALOG[0].id : "p1");
+        const prod = ROYAL_CATALOG.find(p => p.id === id) || ROYAL_CATALOG[0];
+        if (!prod) return;
+        const catPage = ROYAL_CAT_PAGE_MAP[prod.category] || "shop.html";
 
-      const activePrice = (typeof getRoyalActivePrice === "function") ? getRoyalActivePrice(prod) : prod.price;
-      const regPrice = Number(prod.regularPrice != null ? prod.regularPrice : prod.mrp) || 0;
-      document.title = `${prod.name} | Royal Accessories`;
-      document.getElementById("sp-img").src = prod.image;
-      document.getElementById("sp-img").alt = prod.name;
-      document.getElementById("sp-brand").textContent = prod.brand;
-      document.getElementById("sp-title").textContent = prod.name;
-      document.getElementById("sp-price").innerHTML = `&#8377;${activePrice.toLocaleString("en-IN")}`;
-      const mrpEl = document.getElementById("sp-mrp");
-      if (activePrice < regPrice) {
-        mrpEl.innerHTML = `&#8377;${regPrice.toLocaleString("en-IN")}`;
-        mrpEl.style.display = "";
-      } else {
-        mrpEl.style.display = "none";
-      }
-      document.getElementById("sp-breadcrumb").innerHTML =
-        `<a href="index.html">Home</a> <span>/</span> <a href="${catPage}">${prod.category}</a> <span>/</span> <span>${prod.name}</span>`;
+        const activePrice = (typeof getRoyalActivePrice === "function") ? getRoyalActivePrice(prod) : prod.price;
+        const regPrice = Number(prod.regularPrice != null ? prod.regularPrice : prod.mrp) || 0;
+        document.title = `${prod.name} | Royal Accessories`;
 
-      let qty = 1;
-      const qtyInput = document.getElementById("sp-qty-val");
-      const updateWa = () => {
-        const msg = `Hi Royal Accessories, I want to order: ${prod.name} x${qty} (Total: ₹${(activePrice * qty).toLocaleString("en-IN")}).`;
-        document.getElementById("sp-wa-btn").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-      };
-      updateWa();
+        const imgList = Array.isArray(prod.images) && prod.images.length > 0 ? prod.images : [prod.image];
+        let slideIdx = 0;
+        const mainImg = document.getElementById("sp-img");
+        const prevBtn = document.getElementById("sp-slide-prev");
+        const nextBtn = document.getElementById("sp-slide-next");
+        const thumbsEl = document.getElementById("sp-thumbs");
 
-      document.getElementById("sp-qty-minus").addEventListener("click", () => {
-        qty = Math.max(1, qty - 1);
-        qtyInput.value = qty;
-        updateWa();
-      });
-      document.getElementById("sp-qty-plus").addEventListener("click", () => {
-        qty = Math.min(20, qty + 1);
-        qtyInput.value = qty;
-        updateWa();
-      });
+        const showImg = (idx) => {
+          slideIdx = (idx + imgList.length) % imgList.length;
+          mainImg.src = imgList[slideIdx];
+          mainImg.alt = prod.name;
+          thumbsEl.querySelectorAll(".sp-thumb").forEach((t, i) => t.classList.toggle("active", i === slideIdx));
+        };
 
-      document.getElementById("sp-add-btn").addEventListener("click", function () {
-        for (let i = 0; i < qty; i++) {
-          addRoyalToCart(prod.id, i === qty - 1 ? this : null);
+        showImg(0);
+        if (imgList.length > 1) {
+          prevBtn.style.display = "flex";
+          nextBtn.style.display = "flex";
+          thumbsEl.style.display = "flex";
+          thumbsEl.innerHTML = imgList.map((url, i) =>
+            `<img src="${url}" alt="${prod.name} ${i + 1}" class="sp-thumb ${i === 0 ? "active" : ""}" data-idx="${i}" />`
+          ).join("");
+          prevBtn.onclick = () => showImg(slideIdx - 1);
+          nextBtn.onclick = () => showImg(slideIdx + 1);
+          thumbsEl.querySelectorAll(".sp-thumb").forEach(t => {
+            t.addEventListener("click", () => showImg(Number(t.dataset.idx)));
+          });
+        } else {
+          prevBtn.style.display = "none";
+          nextBtn.style.display = "none";
+          thumbsEl.style.display = "none";
+          thumbsEl.innerHTML = "";
         }
-      });
 
-      const related = ROYAL_CATALOG.filter(p => p.id !== prod.id).slice(0, 4);
-      document.getElementById("sp-related").innerHTML = related.map(royalCardHTML).join("");
+        document.getElementById("sp-brand").textContent = prod.brand;
+        document.getElementById("sp-title").textContent = prod.name;
+        document.getElementById("sp-price").innerHTML = `&#8377;${activePrice.toLocaleString("en-IN")}`;
+        const mrpEl = document.getElementById("sp-mrp");
+        if (activePrice < regPrice) {
+          mrpEl.innerHTML = `&#8377;${regPrice.toLocaleString("en-IN")}`;
+          mrpEl.style.display = "";
+        } else {
+          mrpEl.style.display = "none";
+        }
+        document.getElementById("sp-breadcrumb").innerHTML =
+          `<a href="index.html">Home</a> <span>/</span> <a href="${catPage}">${prod.category}</a> <span>/</span> <span>${prod.name}</span>`;
+
+        let qty = 1;
+        const qtyInput = document.getElementById("sp-qty-val");
+        const updateWa = () => {
+          const msg = `Hi Royal Accessories, I want to order: ${prod.name} x${qty} (Total: ₹${(activePrice * qty).toLocaleString("en-IN")}).`;
+          document.getElementById("sp-wa-btn").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+        };
+        updateWa();
+
+        document.getElementById("sp-qty-minus").onclick = () => {
+          qty = Math.max(1, qty - 1);
+          qtyInput.value = qty;
+          updateWa();
+        };
+        document.getElementById("sp-qty-plus").onclick = () => {
+          qty = Math.min(20, qty + 1);
+          qtyInput.value = qty;
+          updateWa();
+        };
+
+        document.getElementById("sp-add-btn").onclick = function () {
+          for (let i = 0; i < qty; i++) {
+            addRoyalToCart(prod.id, i === qty - 1 ? this : null);
+          }
+        };
+
+        const related = ROYAL_CATALOG.filter(p => p.id !== prod.id).slice(0, 4);
+        document.getElementById("sp-related").innerHTML = related.map(royalCardHTML).join("");
+      };
+
+      renderProductPage();
+      if (typeof loadRoyalSheetProducts === "function") {
+        loadRoyalSheetProducts().then(renderProductPage);
+      }
 
       if (typeof updateCartCount === "function") updateCartCount();
       if (typeof updateCopyrightYear === "function") updateCopyrightYear();

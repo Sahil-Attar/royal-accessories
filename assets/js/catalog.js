@@ -334,7 +334,9 @@ function initHeaderSearchSuggestions() {
   }
 
   input.addEventListener("input", renderSuggestions);
-  input.addEventListener("focus", renderSuggestions);
+  input.addEventListener("focus", () => {
+    loadRoyalSheetProducts().then(renderSuggestions);
+  });
   input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const q = input.value.trim();

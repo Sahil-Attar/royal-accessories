@@ -509,16 +509,38 @@ async function placeOrder(event) {
 
     sessionStorage.setItem("latest_order", JSON.stringify(orderData));
 
-    // Send order to Google Sheets / Apps Script backend
-    if (typeof API_URL !== "undefined" && API_URL) {
+    // Send order to Google Sheets / Apps Script backend (Orders tab)
+    const sheetUrl = (typeof SHEET_API_URL !== "undefined" && SHEET_API_URL)
+        ? SHEET_API_URL
+        : ((typeof API_URL !== "undefined" && API_URL) ? API_URL : "");
+    if (sheetUrl) {
         try {
-            fetch(API_URL, {
+            fetch(sheetUrl, {
                 method: "POST",
-                mode: "no-cors", // Google Apps Script redirects require no-cors or standard text post
+                mode: "no-cors",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "text/plain;charset=utf-8"
                 },
-                body: JSON.stringify(orderData)
+                body: JSON.stringify({
+                    orderId: orderData.orderId,
+                    customerName: orderData.customerName,
+                    phone: orderData.phone,
+                    email: orderData.email,
+                    address: orderData.address,
+                    city: orderData.city,
+                    state: orderData.state,
+                    pincode: orderData.pincode,
+                    items: detailedItems.map(it => ({
+                        name: it.name,
+                        quantity: it.quantity || 1,
+                        price: it.price || 0
+                    })),
+                    subtotal: totals.subtotal,
+                    coupon: totals.appliedCode || "",
+                    discount: totals.discount,
+                    shipping: totals.shipping,
+                    total: totals.total
+                })
             }).catch(err => console.warn("Failed to record order in Google Sheet:", err));
         } catch (e) {
             console.warn("Error posting order to Google Sheet:", e);
