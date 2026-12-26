@@ -2,7 +2,7 @@
 const WA_NUMBER = "919096594568";
 
 // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
-const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby0YU1OCzPsjErxvFyQtine3qHkGTW2X0IDAxpfX6ezpzqx5r5K026NepMNQyaFzXw/exec";
+const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzUw-BolP5rpWq6vOY0V3qU4qCVSisDwuEoVWW6gl5lGlydm2DnG8SSwbsvYW0_pKCL/exec";
 
 function formatSheetImageUrl(url) {
   if (!url || typeof url !== "string") return "assets/images/cat-covers.jpg";
@@ -19,6 +19,13 @@ function parseSheetImageList(raw) {
   return parts.length > 0 ? parts : ["assets/images/cat-covers.jpg"];
 }
 
+function isSheetFlagTrue(val) {
+  if (val === true || val === 1) return true;
+  if (val === false || val === 0 || val === "" || val == null) return false;
+  const s = String(val).trim().toUpperCase();
+  return s === "1" || s === "TRUE";
+}
+
 let royalSheetLoaded = false;
 let royalSheetPromise = null;
 async function loadRoyalSheetProducts() {
@@ -28,10 +35,10 @@ async function loadRoyalSheetProducts() {
     try {
       const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`);
       const json = await res.json();
-      if (json.status === "success" && Array.isArray(json.data) && json.data.length > 0) {
+      if (json.status === "success" && Array.isArray(json.data)) {
         ROYAL_CATALOG.length = 0;
         json.data.forEach(item => {
-          if (String(item.inStock).toLowerCase() === "false") return;
+          if (!isSheetFlagTrue(item.inStock)) return;
           const reg = Number(item.regularPrice) || 0;
           const sell = item.sellPrice !== "" && item.sellPrice != null ? Number(item.sellPrice) : null;
           const imgs = parseSheetImageList(item.imageUrl);
@@ -46,8 +53,8 @@ async function loadRoyalSheetProducts() {
             mrp: reg,
             images: imgs,
             image: imgs[0],
-            deal: String(item.deal).toUpperCase() === "TRUE",
-            best: String(item.bestseller).toUpperCase() === "TRUE"
+            deal: isSheetFlagTrue(item.deal),
+            best: isSheetFlagTrue(item.bestseller)
           });
         });
         royalSheetLoaded = true;
@@ -204,7 +211,7 @@ function initRoyalCategoryPage(defaultCat) {
 
     if (!grid) return;
     if (list.length === 0) {
-      grid.innerHTML = `<p style="grid-column:1/-1;color:#64748b;padding:24px 0;">No products found matching your search.</p>`;
+      grid.innerHTML = `<p style="grid-column:1/-1;color:#64748b;padding:24px 0;text-align:center;font-weight:600;">No Product</p>`;
       if (pagerDesktop) pagerDesktop.innerHTML = "";
       if (loadMoreMobile) loadMoreMobile.innerHTML = "";
       return;

@@ -396,7 +396,7 @@
     let searchQuery = "";
 
     function renderAll() {
-      const filtered = CATALOG.filter(p => {
+      const filtered = ROYAL_CATALOG.filter(p => {
         const matchCat = activeCat === "all" || p.category === activeCat;
         const q = searchQuery.trim().toLowerCase();
         const matchQ = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
@@ -405,7 +405,7 @@
       document.getElementById("all-count").textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
       document.getElementById("all-products-grid").innerHTML = filtered.length
         ? filtered.map(cardHTML).join("")
-        : `<p style="grid-column:1/-1;color:#6b7280;padding:24px 0;">No products found matching your filter.</p>`;
+        : `<p style="grid-column:1/-1;color:#64748b;padding:24px 0;text-align:center;font-weight:600;">No Product</p>`;
     }
 
     function setCategory(cat) {
@@ -416,8 +416,11 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const renderHomeSections = () => {
-        document.getElementById("deals-grid").innerHTML = ROYAL_CATALOG.filter(p => p.deal).map(cardHTML).join("");
-        document.getElementById("bestsellers-grid").innerHTML = ROYAL_CATALOG.filter(p => p.best).map(cardHTML).join("");
+        const deals = ROYAL_CATALOG.filter(p => p.deal);
+        const bests = ROYAL_CATALOG.filter(p => p.best);
+        const emptyMsg = `<p style="grid-column:1/-1;color:#64748b;padding:24px 0;text-align:center;font-weight:600;">No Product</p>`;
+        document.getElementById("deals-grid").innerHTML = deals.length ? deals.map(cardHTML).join("") : emptyMsg;
+        document.getElementById("bestsellers-grid").innerHTML = bests.length ? bests.map(cardHTML).join("") : emptyMsg;
         renderAll();
       };
 
