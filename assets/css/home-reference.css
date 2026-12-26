@@ -1038,7 +1038,7 @@ a {
     margin-bottom: 14px;
   }
   .rm-hero-arrows {
-    padding-top: 16px;
+    display: none;
   }
   .rm-hero-cta-btn {
     padding: 10px 20px;
@@ -1051,7 +1051,13 @@ a {
   .rm-hero-right img {
     max-height: 290px;
   }
+  .rm-section .rm-container {
+    padding: 0;
+  }
   .rm-panel {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
     padding: 14px 12px 16px;
   }
   .rm-section-head {
@@ -1063,11 +1069,14 @@ a {
   .rm-section-title {
     font-size: 1.12rem;
   }
-  .rm-cat-grid,
-  .rm-grid-5,
-  .rm-grid-4 {
+  .rm-cat-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+  .rm-grid-5,
+  .rm-grid-4 {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
   .rm-cat-card:nth-child(5),
   .rm-cat-card:nth-child(6) {
