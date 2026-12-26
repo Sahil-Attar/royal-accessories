@@ -311,20 +311,28 @@
       const prod = ROYAL_CATALOG.find(p => p.id === id) || ROYAL_CATALOG[0];
       const catPage = ROYAL_CAT_PAGE_MAP[prod.category] || "shop.html";
 
+      const activePrice = (typeof getRoyalActivePrice === "function") ? getRoyalActivePrice(prod) : prod.price;
+      const regPrice = Number(prod.regularPrice != null ? prod.regularPrice : prod.mrp) || 0;
       document.title = `${prod.name} | Royal Accessories`;
       document.getElementById("sp-img").src = prod.image;
       document.getElementById("sp-img").alt = prod.name;
       document.getElementById("sp-brand").textContent = prod.brand;
       document.getElementById("sp-title").textContent = prod.name;
-      document.getElementById("sp-price").innerHTML = `&#8377;${prod.price.toLocaleString("en-IN")}`;
-      document.getElementById("sp-mrp").innerHTML = `&#8377;${prod.mrp.toLocaleString("en-IN")}`;
+      document.getElementById("sp-price").innerHTML = `&#8377;${activePrice.toLocaleString("en-IN")}`;
+      const mrpEl = document.getElementById("sp-mrp");
+      if (activePrice < regPrice) {
+        mrpEl.innerHTML = `&#8377;${regPrice.toLocaleString("en-IN")}`;
+        mrpEl.style.display = "";
+      } else {
+        mrpEl.style.display = "none";
+      }
       document.getElementById("sp-breadcrumb").innerHTML =
         `<a href="index.html">Home</a> <span>/</span> <a href="${catPage}">${prod.category}</a> <span>/</span> <span>${prod.name}</span>`;
 
       let qty = 1;
       const qtyInput = document.getElementById("sp-qty-val");
       const updateWa = () => {
-        const msg = `Hi Royal Accessories, I want to order: ${prod.name} x${qty} (Total: ₹${(prod.price * qty).toLocaleString("en-IN")}).`;
+        const msg = `Hi Royal Accessories, I want to order: ${prod.name} x${qty} (Total: ₹${(activePrice * qty).toLocaleString("en-IN")}).`;
         document.getElementById("sp-wa-btn").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
       };
       updateWa();

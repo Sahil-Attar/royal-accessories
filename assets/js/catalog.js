@@ -34,7 +34,7 @@ function addRoyalToCart(productId, btn) {
       name: p.name,
       variationId: "std",
       variationName: "Standard",
-      price: p.price,
+      price: getRoyalActivePrice(p),
       imageUrl: p.image,
       quantity: 1
     });
@@ -58,6 +58,23 @@ function addRoyalToCart(productId, btn) {
   }
 }
 
+function getRoyalPriceHTML(p, nowClass, mrpClass) {
+  const reg = Number(p.regularPrice != null ? p.regularPrice : p.mrp) || 0;
+  const sell = p.sellPrice != null && p.sellPrice !== "" ? Number(p.sellPrice) : (p.price != null && p.price !== "" ? Number(p.price) : null);
+  if (sell !== null && !isNaN(sell) && sell > 0 && sell < reg) {
+    return `<span class="${nowClass}">&#8377;${sell.toLocaleString("en-IN")}</span>
+            <span class="${mrpClass}">&#8377;${reg.toLocaleString("en-IN")}</span>`;
+  }
+  const displayPrice = reg > 0 ? reg : (sell || 0);
+  return `<span class="${nowClass}">&#8377;${displayPrice.toLocaleString("en-IN")}</span>`;
+}
+
+function getRoyalActivePrice(p) {
+  const reg = Number(p.regularPrice != null ? p.regularPrice : p.mrp) || 0;
+  const sell = p.sellPrice != null && p.sellPrice !== "" ? Number(p.sellPrice) : (p.price != null && p.price !== "" ? Number(p.price) : null);
+  return (sell !== null && !isNaN(sell) && sell > 0 && sell < reg) ? sell : (reg > 0 ? reg : (sell || 0));
+}
+
 function royalCardHTML(p) {
   const href = `product.html?id=${encodeURIComponent(p.id)}`;
   return `
@@ -69,8 +86,7 @@ function royalCardHTML(p) {
         <div class="rm-prod-brand">${p.brand}</div>
         <h3 class="rm-prod-title"><a href="${href}">${p.name}</a></h3>
         <div class="rm-prod-price-row">
-          <span class="rm-price-now">&#8377;${p.price.toLocaleString("en-IN")}</span>
-          <span class="rm-price-mrp">&#8377;${p.mrp.toLocaleString("en-IN")}</span>
+          ${getRoyalPriceHTML(p, "rm-price-now", "rm-price-mrp")}
         </div>
         <button type="button" class="rm-card-wa-btn" onclick="event.stopPropagation(); addRoyalToCart('${p.id}', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
