@@ -1,23 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Shop Royal Accessories — pure, alcohol-free mobile accessories." />
-  <title id="page-title">Product Details | Royal Accessories</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/premium.css">
+  <title>Product Details | Royal Accessories</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/home-reference.css">
+  <style>
+    .sp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .sp-img-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sp-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sp-brand {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2874f0;
+      margin-bottom: 8px;
+    }
+    .sp-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+      margin: 0 0 14px;
+    }
+    .sp-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .sp-price-now {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .sp-price-mrp {
+      font-size: 1.1rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+    .sp-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .sp-qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .sp-qty-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sp-qty-input {
+      width: 44px;
+      height: 38px;
+      border: none;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .sp-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .sp-btn-cart {
+      flex: 1;
+      min-width: 170px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ff9f00;
+      color: #111827;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .sp-btn-cart:hover { background: #f09200; }
+    .sp-btn-wa {
+      flex: 1;
+      min-width: 170px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+    .sp-btn-wa:hover { background: #15803d; color: #ffffff; }
+    .sp-breadcrumb {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .sp-breadcrumb a { color: #2874f0; font-weight: 600; }
+    @media (max-width: 768px) {
+      .sp-grid { grid-template-columns: 1fr; gap: 18px; }
+      .sp-title { font-size: 1.32rem; }
+      .sp-price-now { font-size: 1.55rem; }
+      .sp-actions { flex-direction: column; }
+      .sp-btn-cart, .sp-btn-wa { width: 100%; }
+    }
+  </style>
 </head>
-
-<body>
-  <!-- ==========================================
-       HEADER AND NAVIGATION
-       ========================================== -->
-    <header class="rm-header">
+<body class="rm-home">
+  <header class="rm-header">
     <div class="rm-container">
       <div class="rm-header-top">
         <a href="index.html" class="rm-brand" aria-label="Royal Accessories Home">
@@ -58,180 +196,75 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-    <div class="mobile-nav-panel">
-      <div class="mobile-nav-header">
-        <div class="d-flex align-items-center gap-2">
-          <img src="assets/images/royal-logo.jpg" alt="Royal Mobile Accessories" class="brand-logo-img" />
-          <span class="brand-title" style="font-size: 1.05rem;">Royal Accessories</span>
-        </div>
-        <button type="button" class="mobile-nav-close" id="mobile-nav-close-btn"
-          aria-label="Close navigation menu">&times;</button>
-      </div>
-      <ul class="mobile-nav-list">
-        <li><a href="index.html"><span>Home</span> &rarr;</a></li>
-        <li><a href="shop.html" class="active"><span>Shop</span> &rarr;</a></li>
-        <li><a href="about.html"><span>About</span> &rarr;</a></li>
-        <li><a href="contact.html"><span>Contact</span> &rarr;</a></li>
-      </ul>
-      <div class="mt-auto pt-4 border-top border-secondary">
-        <a href="cart.html" class="btn btn-sm w-100 py-2 rounded-pill fw-bold"
-          style="background: var(--gold-accent); color: var(--primary-dark);">
-          View Cart (<span class="mobile-drawer-cart-count">0</span>)
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Product Detail Section -->
-  <main class="product-detail-wrapper">
-    <div class="mb-4">
-      <a href="shop.html" class="text-decoration-none text-muted small fw-bold d-inline-flex align-items-center gap-1">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-        <span>Back to All accessories</span>
-      </a>
-    </div>
-
-    <!-- Container for Product -->
-    <div class="product-detail-card" id="product-container" style="display: none;">
-      <div class="row g-5 align-items-center">
-        <!-- Left: Image Gallery (Amazon Style Large Main Image on Top, Horizontal Thumbnails Below) -->
-        <div class="col-lg-6">
-          <div class="product-gallery-layout">
-            <!-- Main Featured Big Image Display with Share Button -->
-            <div class="product-detail-image-box">
-              <button type="button" class="gallery-share-btn" id="gallery-share-btn" aria-label="Share product" title="Share">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                  <polyline points="16 6 12 2 8 6"></polyline>
-                  <line x1="12" y1="2" x2="12" y2="15"></line>
-                </svg>
-              </button>
-              <img id="product-img" src="" alt="accessory Bottle" referrerpolicy="no-referrer">
-            </div>
-
-            <!-- "Click to see full view" link -->
-            <div class="gallery-fullview-text">
-              <a href="javascript:void(0)" id="btn-fullview-link">
-                <span>Click to see full view</span>
-              </a>
-            </div>
-
-            <!-- Horizontal Thumbnail Strip Below Main Image -->
-            <div class="gallery-thumbs-wrapper" id="gallery-thumbs-wrapper">
-              <button type="button" class="thumb-nav-btn thumb-nav-prev" id="thumb-arrow-left" aria-label="Previous image">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-              </button>
-
-              <div class="gallery-thumbs-track" id="gallery-thumbs-track">
-                <!-- Injected dynamically by product.js -->
-              </div>
-
-              <button type="button" class="thumb-nav-btn thumb-nav-next" id="thumb-arrow-right" aria-label="Next image">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </button>
-            </div>
+  <main>
+    <section class="rm-section" style="padding-top: 18px;">
+      <div class="rm-container">
+        <div class="rm-panel">
+          <div class="sp-breadcrumb" id="sp-breadcrumb">
+            <a href="index.html">Home</a> <span>/</span> <span>Product</span>
           </div>
-        </div>
-
-        <!-- Right: Details -->
-        <div class="col-lg-6">
-          <div class="pe-lg-4">
-            <span id="product-category" class="section-label-gold mb-2 d-inline-block">Category</span>
-            <h1 id="product-name" class="font-serif mb-2" style="font-size: 2.4rem; color: var(--primary-dark);">Product
-              Name</h1>
-            <p id="product-subtext" class="text-muted small mb-3">Rich, Woody & Long Lasting</p>
-
-            <div class="d-flex align-items-baseline gap-3 mb-4">
-              <span id="product-price" class="fs-2 fw-bold" style="color: var(--primary-dark);">₹0</span>
-              <span class="badge" style="background-color: #E6D2B5; color: #1e3a5f; font-size: 0.75rem;">100% Pure
-                Alcohol-Free</span>
+          <div class="sp-grid">
+            <div class="sp-img-box">
+              <img id="sp-img" src="assets/images/cat-covers.jpg" alt="Product" />
             </div>
-
-            <p id="product-description" class="text-muted mb-4"
-              style="line-height: 1.7; font-size: 0.95rem; white-space: pre-line;">
-              Product description goes here.
-            </p>
-
-            <!-- Size Selector -->
-            <div class="mb-4 pb-3 border-bottom">
-              <label class="form-label fw-bold small text-uppercase mb-2 text-dark d-block">Select Bottle Size</label>
-              <div id="product-variation-pills" class="variation-pill-group">
-                <!-- Injected by JS -->
+            <div>
+              <div class="sp-brand" id="sp-brand">BRAND</div>
+              <h1 class="sp-title" id="sp-title">Loading product...</h1>
+              <div class="sp-price-row">
+                <span class="sp-price-now" id="sp-price">&#8377;0</span>
+                <span class="sp-price-mrp" id="sp-mrp">&#8377;0</span>
               </div>
-            </div>
-
-            <!-- Combo Selector -->
-            <div id="product-combo-section" class="mb-4 pb-3 border-bottom">
-              <label class="form-label fw-bold small text-uppercase mb-2 text-dark d-block">Select Combo Pack</label>
-              <div id="product-combo-pills" class="variation-pill-group">
-                <!-- Injected by JS -->
+              <div class="sp-qty-row">
+                <span style="font-size:0.9rem;font-weight:700;color:#334155;">Quantity:</span>
+                <div class="sp-qty-box">
+                  <button type="button" class="sp-qty-btn" id="sp-qty-minus">-</button>
+                  <input type="text" class="sp-qty-input" id="sp-qty-val" value="1" readonly />
+                  <button type="button" class="sp-qty-btn" id="sp-qty-plus">+</button>
+                </div>
               </div>
-            </div>
-
-            <!-- Qty and Add to Cart -->
-            <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
-              <div class="qty-control-box">
-                <button type="button" id="btn-qty-minus">-</button>
-                <input type="text" id="product-qty" value="1" readonly>
-                <button type="button" id="btn-qty-plus">+</button>
+              <div class="sp-actions">
+                <button type="button" class="sp-btn-cart" id="sp-add-btn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                  <span>Add to Cart</span>
+                </button>
+                <a href="#" target="_blank" rel="noopener" class="sp-btn-wa" id="sp-wa-btn">
+                  <span>Order on WhatsApp</span>
+                </a>
               </div>
-
-              <!-- Add to Cart -->
-              <button id="btn-add-cart"
-                class="btn px-5 py-3 rounded-pill fw-bold text-white d-inline-flex align-items-center gap-2"
-                style="background-color: var(--primary-dark); font-size: 1rem; box-shadow: 0 6px 20px rgba(7, 30, 24, 0.2);">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="9" cy="21" r="1"></circle>
-                  <circle cx="20" cy="21" r="1"></circle>
-                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                </svg>
-                <span>Add to Cart</span>
-              </button>
-
-              <a href="cart.html" class="btn px-4 py-3 rounded-pill fw-bold"
-                style="background-color: #E6D2B5; color: #1e3a5f; text-decoration: none;">
-                View Cart
-              </a>
-            </div>
-
-            <div class="d-flex align-items-center gap-3 text-muted small mt-4 pt-3 border-top">
-              <div class="d-flex align-items-center gap-2">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="1" y="3" width="15" height="13"></rect>
-                  <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
-                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
-                </svg>
-                <span>Pan India Express Delivery</span>
+              <div class="rm-trust-grid" style="grid-template-columns:1fr;gap:10px;">
+                <div class="rm-trust-card" style="padding:12px 14px;">
+                  <div>
+                    <div class="rm-trust-title">Free delivery above &#8377;499</div>
+                    <p class="rm-trust-desc">Same-day dispatch for orders placed before 4 pm.</p>
+                  </div>
+                </div>
+                <div class="rm-trust-card" style="padding:12px 14px;">
+                  <div>
+                    <div class="rm-trust-title">7-day replacement</div>
+                    <p class="rm-trust-desc">Damaged or wrong item? We swap it, no questions asked.</p>
+                  </div>
+                </div>
               </div>
-              <div>•</div>
-              <div>Authentic Premium Quality Guarantee</div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Not Found State -->
-    <div id="product-not-found" class="text-center py-5" style="display: none;">
-      <h2 class="section-main-title mb-3">accessory Not Found</h2>
-      <p class="text-muted mb-4">The accessory you are looking for might have been moved or updated.</p>
-      <a href="shop.html" class="btn-hero-primary">Explore All accessories</a>
-    </div>
+    <section class="rm-section" style="padding-bottom: 28px;">
+      <div class="rm-container">
+        <div class="rm-panel">
+          <div class="rm-section-head">
+            <h2 class="rm-section-title">You may also like</h2>
+            <a href="shop.html" class="rm-view-all">View all</a>
+          </div>
+          <div class="rm-grid-4" id="sp-related"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ==========================================
-       FOOTER
-       ========================================== -->
-    <footer class="rm-footer">
+  <footer class="rm-footer">
     <div class="rm-container">
       <div class="rm-footer-cols">
         <div>
@@ -269,12 +302,56 @@
     </div>
   </footer>
 
-  <div id="toast-container" class="toast-container"></div>
-
-  <script src="assets/js/products.js"></script>
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/product.js"></script>
   <script src="assets/js/catalog.js"></script>
-</body>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id") || "p1";
+      const prod = ROYAL_CATALOG.find(p => p.id === id) || ROYAL_CATALOG[0];
+      const catPage = ROYAL_CAT_PAGE_MAP[prod.category] || "shop.html";
 
+      document.title = `${prod.name} | Royal Accessories`;
+      document.getElementById("sp-img").src = prod.image;
+      document.getElementById("sp-img").alt = prod.name;
+      document.getElementById("sp-brand").textContent = prod.brand;
+      document.getElementById("sp-title").textContent = prod.name;
+      document.getElementById("sp-price").innerHTML = `&#8377;${prod.price.toLocaleString("en-IN")}`;
+      document.getElementById("sp-mrp").innerHTML = `&#8377;${prod.mrp.toLocaleString("en-IN")}`;
+      document.getElementById("sp-breadcrumb").innerHTML =
+        `<a href="index.html">Home</a> <span>/</span> <a href="${catPage}">${prod.category}</a> <span>/</span> <span>${prod.name}</span>`;
+
+      let qty = 1;
+      const qtyInput = document.getElementById("sp-qty-val");
+      const updateWa = () => {
+        const msg = `Hi Royal Accessories, I want to order: ${prod.name} x${qty} (Total: ₹${(prod.price * qty).toLocaleString("en-IN")}).`;
+        document.getElementById("sp-wa-btn").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      };
+      updateWa();
+
+      document.getElementById("sp-qty-minus").addEventListener("click", () => {
+        qty = Math.max(1, qty - 1);
+        qtyInput.value = qty;
+        updateWa();
+      });
+      document.getElementById("sp-qty-plus").addEventListener("click", () => {
+        qty = Math.min(20, qty + 1);
+        qtyInput.value = qty;
+        updateWa();
+      });
+
+      document.getElementById("sp-add-btn").addEventListener("click", function () {
+        for (let i = 0; i < qty; i++) {
+          addRoyalToCart(prod.id, i === qty - 1 ? this : null);
+        }
+      });
+
+      const related = ROYAL_CATALOG.filter(p => p.id !== prod.id).slice(0, 4);
+      document.getElementById("sp-related").innerHTML = related.map(royalCardHTML).join("");
+
+      if (typeof updateCartCount === "function") updateCartCount();
+      if (typeof updateCopyrightYear === "function") updateCopyrightYear();
+    });
+  </script>
+</body>
 </html>

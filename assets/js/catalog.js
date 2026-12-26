@@ -59,19 +59,20 @@ function addRoyalToCart(productId, btn) {
 }
 
 function royalCardHTML(p) {
+  const href = `product.html?id=${encodeURIComponent(p.id)}`;
   return `
-    <article class="rm-prod-card">
-      <div class="rm-prod-img-box">
+    <article class="rm-prod-card" onclick="if(!event.target.closest('button')){window.location.href='${href}';}">
+      <a href="${href}" class="rm-prod-img-box" aria-label="${p.name}">
         <img src="${p.image}" alt="${p.name}" loading="lazy" />
-      </div>
+      </a>
       <div class="rm-prod-body">
         <div class="rm-prod-brand">${p.brand}</div>
-        <h3 class="rm-prod-title">${p.name}</h3>
+        <h3 class="rm-prod-title"><a href="${href}">${p.name}</a></h3>
         <div class="rm-prod-price-row">
-          <span class="rm-price-now">₹${p.price.toLocaleString("en-IN")}</span>
-          <span class="rm-price-mrp">₹${p.mrp.toLocaleString("en-IN")}</span>
+          <span class="rm-price-now">&#8377;${p.price.toLocaleString("en-IN")}</span>
+          <span class="rm-price-mrp">&#8377;${p.mrp.toLocaleString("en-IN")}</span>
         </div>
-        <button type="button" class="rm-card-wa-btn" onclick="addRoyalToCart('${p.id}', this)">
+        <button type="button" class="rm-card-wa-btn" onclick="event.stopPropagation(); addRoyalToCart('${p.id}', this)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
           <span>Add to Cart</span>
@@ -158,9 +159,8 @@ function initHeaderSearchSuggestions() {
     }
 
     const itemsHTML = matches.slice(0, 6).map(p => {
-      const catPage = ROYAL_CAT_PAGE_MAP[p.category] || "shop.html";
       return `
-        <a href="${catPage}?search=${encodeURIComponent(p.name)}" class="rm-search-item">
+        <a href="product.html?id=${encodeURIComponent(p.id)}" class="rm-search-item">
           <img src="${p.image}" alt="${p.name}" />
           <div class="rm-search-item-info">
             <div class="rm-search-item-name">${p.name}</div>
