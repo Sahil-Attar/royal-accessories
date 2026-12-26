@@ -2,7 +2,7 @@
 const WA_NUMBER = "919096594568";
 
 // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
-const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzzfholgFSgE4Iz9oIIeubpVNherIs8JkYASS2VPHJ5WArOvybLnpaJK63IlZyrBq1s/exec";
+const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbx2s5G7ZtOm-9SlSkPbQlM_zRBPvWXLC-Iay2kzz_ivVFJntJwPd0KUU3uIqa0GCgwU/exec";
 
 function formatSheetImageUrl(url) {
   if (!url || typeof url !== "string") return "assets/images/cat-covers.jpg";
