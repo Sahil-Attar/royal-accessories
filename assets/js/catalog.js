@@ -85,12 +85,36 @@ function initRoyalCategoryPage(defaultCat) {
   const grid = document.getElementById("page-products-grid");
   const countEl = document.getElementById("page-product-count");
   const searchEl = document.getElementById("rm-search-input");
+  const PAGE_SIZE = 10;
   let activeCat = defaultCat || "all";
+  let currentPage = 1;
+  let mobileVisible = PAGE_SIZE;
 
   const params = new URLSearchParams(window.location.search);
   const urlSearch = params.get("search");
   if (urlSearch && searchEl) {
     searchEl.value = urlSearch;
+  }
+
+  let pagerDesktop = document.getElementById("rm-pagination-desktop");
+  let loadMoreMobile = document.getElementById("rm-loadmore-mobile");
+  if (grid && grid.parentNode) {
+    if (!pagerDesktop) {
+      pagerDesktop = document.createElement("div");
+      pagerDesktop.id = "rm-pagination-desktop";
+      pagerDesktop.className = "rm-pagination-desktop";
+      grid.parentNode.appendChild(pagerDesktop);
+    }
+    if (!loadMoreMobile) {
+      loadMoreMobile = document.createElement("div");
+      loadMoreMobile.id = "rm-loadmore-mobile";
+      loadMoreMobile.className = "rm-loadmore-mobile";
+      grid.parentNode.appendChild(loadMoreMobile);
+    }
+  }
+
+  function isMobileView() {
+    return window.matchMedia("(max-width: 768px)").matches;
   }
 
   function render() {
@@ -100,15 +124,73 @@ function initRoyalCategoryPage(defaultCat) {
       const mQ = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
       return mCat && mQ;
     });
+
     if (countEl) countEl.textContent = `${list.length} product${list.length === 1 ? "" : "s"}`;
-    if (grid) {
-      grid.innerHTML = list.length
-        ? list.map(royalCardHTML).join("")
-        : `<p style="grid-column:1/-1;color:#64748b;padding:24px 0;">No products found matching your search.</p>`;
+
+    if (!grid) return;
+    if (list.length === 0) {
+      grid.innerHTML = `<p style="grid-column:1/-1;color:#64748b;padding:24px 0;">No products found matching your search.</p>`;
+      if (pagerDesktop) pagerDesktop.innerHTML = "";
+      if (loadMoreMobile) loadMoreMobile.innerHTML = "";
+      return;
+    }
+
+    const totalPages = Math.ceil(list.length / PAGE_SIZE);
+    if (currentPage > totalPages) currentPage = 1;
+
+    if (isMobileView()) {
+      const slice = list.slice(0, mobileVisible);
+      grid.innerHTML = slice.map(royalCardHTML).join("");
+      if (mobileVisible < list.length) {
+        const remaining = list.length - mobileVisible;
+        const nextBatch = Math.min(PAGE_SIZE, remaining);
+        loadMoreMobile.innerHTML = `<button type="button" class="rm-loadmore-btn" id="rm-loadmore-btn">Load More (${nextBatch} of ${remaining} left)</button>`;
+        document.getElementById("rm-loadmore-btn").addEventListener("click", () => {
+          mobileVisible += PAGE_SIZE;
+          render();
+        });
+      } else {
+        loadMoreMobile.innerHTML = "";
+      }
+      if (pagerDesktop) pagerDesktop.innerHTML = "";
+    } else {
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const slice = list.slice(start, start + PAGE_SIZE);
+      grid.innerHTML = slice.map(royalCardHTML).join("");
+      if (loadMoreMobile) loadMoreMobile.innerHTML = "";
+
+      if (totalPages > 1 && pagerDesktop) {
+        let btns = `<button type="button" class="rm-page-btn" ${currentPage === 1 ? "disabled" : ""} data-page="${currentPage - 1}">&lsaquo;</button>`;
+        for (let i = 1; i <= totalPages; i++) {
+          btns += `<button type="button" class="rm-page-btn ${i === currentPage ? "active" : ""}" data-page="${i}">${i}</button>`;
+        }
+        btns += `<button type="button" class="rm-page-btn" ${currentPage === totalPages ? "disabled" : ""} data-page="${currentPage + 1}">&rsaquo;</button>`;
+        pagerDesktop.innerHTML = btns;
+        pagerDesktop.querySelectorAll(".rm-page-btn[data-page]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const p = Number(btn.dataset.page);
+            if (p >= 1 && p <= totalPages && p !== currentPage) {
+              currentPage = p;
+              render();
+              grid.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+      } else if (pagerDesktop) {
+        pagerDesktop.innerHTML = "";
+      }
     }
   }
 
-  if (searchEl) searchEl.addEventListener("input", render);
+  if (searchEl) {
+    searchEl.addEventListener("input", () => {
+      currentPage = 1;
+      mobileVisible = PAGE_SIZE;
+      render();
+    });
+  }
+
+  window.addEventListener("resize", render);
   render();
   if (typeof updateCartCount === "function") updateCartCount();
   if (typeof updateCopyrightYear === "function") updateCopyrightYear();

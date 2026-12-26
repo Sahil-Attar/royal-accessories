@@ -909,6 +909,72 @@ a {
   color: #111827;
 }
 
+/* ---------- PAGINATION (Desktop/Tablet) & LOAD MORE (Mobile) ---------- */
+.rm-pagination-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.rm-page-btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.rm-page-btn:hover:not(:disabled) {
+  border-color: var(--rm-blue);
+  color: var(--rm-blue);
+  background: #e8f1ff;
+}
+
+.rm-page-btn.active {
+  background: var(--rm-blue);
+  border-color: var(--rm-blue);
+  color: #ffffff;
+}
+
+.rm-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rm-loadmore-mobile {
+  display: none;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.rm-loadmore-btn {
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1.5px solid var(--rm-blue);
+  background: #ffffff;
+  color: var(--rm-blue);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.rm-loadmore-btn:hover {
+  background: var(--rm-blue);
+  color: #ffffff;
+}
+
 /* ---------- TRUST STRIP ---------- */
 .rm-trust-grid {
   display: grid;
@@ -1232,6 +1298,12 @@ a {
   }
   .rm-card-wa-btn {
     display: none;
+  }
+  .rm-pagination-desktop {
+    display: none;
+  }
+  .rm-loadmore-mobile {
+    display: block;
   }
   .rm-trust-title {
     font-size: 0.96rem;
