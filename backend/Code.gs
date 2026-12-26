@@ -1,8 +1,8 @@
 // Set this to your actual email address where you want to receive admin notifications
-var ADMIN_EMAIL = "attarsahil9999@gmail.com";
+var ADMIN_EMAIL = "royalmobile.support@gmail.com";
 // Set this to your Google Spreadsheet ID (found in the URL of your Sheet)
-var SPREADSHEET_ID = "1Ck5E2vmMjdgkThpQgMG68sRmwWglVtYaDF2BCJFgv2s";
-var PRODUCT_SPREADSHEET_ID = "1Ck5E2vmMjdgkThpQgMG68sRmwWglVtYaDF2BCJFgv2s"; // Sheet containing products
+var SPREADSHEET_ID = "1i9_u4u3ZfJRDEIc15ucuXQ__NCUNpiyEy_NXHNVsgrM";
+var PRODUCT_SPREADSHEET_ID = "1i9_u4u3ZfJRDEIc15ucuXQ__NCUNpiyEy_NXHNVsgrM"; // Sheet containing products
 
 function doGet(e) {
   // Add CORS headers
