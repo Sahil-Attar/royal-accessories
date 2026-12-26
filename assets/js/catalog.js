@@ -62,7 +62,6 @@ function royalCardHTML(p) {
   return `
     <article class="rm-prod-card">
       <div class="rm-prod-img-box">
-        <span class="rm-discount-badge">${p.discount}</span>
         <img src="${p.image}" alt="${p.name}" loading="lazy" />
       </div>
       <div class="rm-prod-body">
