@@ -1022,8 +1022,8 @@ a {
     gap: 7px;
   }
   .rm-pill {
-    padding: 6px 13px;
-    font-size: 0.78rem;
+    padding: 7px 14px;
+    font-size: 0.88rem;
   }
   .rm-hero-card {
     grid-template-columns: 1fr;
@@ -1033,16 +1033,19 @@ a {
   .rm-hero-left {
     padding: 26px 18px 20px;
   }
+  .rm-hero-eyebrow {
+    font-size: 0.78rem;
+  }
   .rm-hero-title {
-    font-size: 1.85rem;
+    font-size: 2rem;
     margin-bottom: 14px;
   }
   .rm-hero-arrows {
     display: none;
   }
   .rm-hero-cta-btn {
-    padding: 10px 20px;
-    font-size: 0.86rem;
+    padding: 11px 22px;
+    font-size: 0.94rem;
   }
   .rm-hero-right {
     width: 100%;
@@ -1058,20 +1061,30 @@ a {
     border-radius: 0;
     border-left: none;
     border-right: none;
-    padding: 14px 12px 16px;
+    padding: 16px 14px 18px;
   }
   .rm-section-head {
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     padding-bottom: 10px;
   }
   .rm-section-title {
-    font-size: 1.12rem;
+    font-size: 1.28rem;
+  }
+  .rm-section-sub {
+    font-size: 0.88rem;
+  }
+  .rm-section-meta {
+    font-size: 0.76rem;
+  }
+  .rm-view-all {
+    font-size: 0.84rem;
+    padding: 7px 15px;
   }
   .rm-cat-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 12px;
   }
   .rm-grid-5,
   .rm-grid-4 {
@@ -1083,26 +1096,39 @@ a {
     grid-column: auto;
   }
   .rm-cat-name {
-    font-size: 0.98rem;
+    font-size: 1.08rem;
   }
   .rm-cat-eyebrow {
-    font-size: 0.52rem;
+    font-size: 0.64rem;
   }
   .rm-cat-img-wrap img {
     height: 155px;
   }
   .rm-prod-body {
-    padding: 10px 10px 11px;
+    padding: 12px 13px 14px;
+  }
+  .rm-prod-brand {
+    font-size: 0.76rem;
   }
   .rm-prod-title {
-    font-size: 0.78rem;
+    font-size: 1rem;
+    min-height: auto;
   }
   .rm-price-now {
-    font-size: 0.92rem;
+    font-size: 1.15rem;
+  }
+  .rm-price-mrp {
+    font-size: 0.88rem;
   }
   .rm-card-wa-btn {
-    font-size: 0.92rem;
-    padding: 11px 12px;
+    font-size: 0.96rem;
+    padding: 12px 14px;
+  }
+  .rm-trust-title {
+    font-size: 0.96rem;
+  }
+  .rm-trust-desc {
+    font-size: 0.86rem;
   }
   .rm-trust-grid,
   .rm-footer-ctas,
@@ -1111,13 +1137,23 @@ a {
     gap: 20px;
   }
   .rm-footer {
-    padding: 28px 0 20px;
+    padding: 28px 0 22px;
+  }
+  .rm-footer-about {
+    font-size: 0.88rem;
+  }
+  .rm-footer-heading {
+    font-size: 0.78rem;
+  }
+  .rm-footer-list {
+    font-size: 0.92rem;
+    gap: 10px;
   }
   .rm-footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
-    font-size: 0.68rem;
+    gap: 10px;
+    font-size: 0.8rem;
   }
 }
 
