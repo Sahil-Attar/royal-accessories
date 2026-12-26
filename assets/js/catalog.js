@@ -13,38 +13,51 @@ function formatSheetImageUrl(url) {
   return t;
 }
 
+function parseSheetImageList(raw) {
+  if (!raw || typeof raw !== "string") return ["assets/images/cat-covers.jpg"];
+  const parts = raw.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean).map(formatSheetImageUrl);
+  return parts.length > 0 ? parts : ["assets/images/cat-covers.jpg"];
+}
+
 let royalSheetLoaded = false;
+let royalSheetPromise = null;
 async function loadRoyalSheetProducts() {
   if (royalSheetLoaded || !SHEET_API_URL) return ROYAL_CATALOG;
-  try {
-    const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`);
-    const json = await res.json();
-    if (json.status === "success" && Array.isArray(json.data) && json.data.length > 0) {
-      ROYAL_CATALOG.length = 0;
-      json.data.forEach(item => {
-        if (String(item.inStock).toLowerCase() === "false") return;
-        const reg = Number(item.regularPrice) || 0;
-        const sell = item.sellPrice !== "" && item.sellPrice != null ? Number(item.sellPrice) : null;
-        ROYAL_CATALOG.push({
-          id: String(item.id || "").trim(),
-          brand: String(item.brand || "").trim(),
-          name: String(item.name || "").trim(),
-          category: String(item.category || "other").trim().toLowerCase(),
-          regularPrice: reg,
-          sellPrice: (sell !== null && !isNaN(sell) && sell > 0) ? sell : null,
-          price: (sell !== null && !isNaN(sell) && sell > 0 && sell < reg) ? sell : reg,
-          mrp: reg,
-          image: formatSheetImageUrl(item.imageUrl),
-          deal: String(item.deal).toUpperCase() === "TRUE",
-          best: String(item.bestseller).toUpperCase() === "TRUE"
+  if (royalSheetPromise) return royalSheetPromise;
+  royalSheetPromise = (async () => {
+    try {
+      const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`);
+      const json = await res.json();
+      if (json.status === "success" && Array.isArray(json.data) && json.data.length > 0) {
+        ROYAL_CATALOG.length = 0;
+        json.data.forEach(item => {
+          if (String(item.inStock).toLowerCase() === "false") return;
+          const reg = Number(item.regularPrice) || 0;
+          const sell = item.sellPrice !== "" && item.sellPrice != null ? Number(item.sellPrice) : null;
+          const imgs = parseSheetImageList(item.imageUrl);
+          ROYAL_CATALOG.push({
+            id: String(item.id || "").trim(),
+            brand: String(item.brand || "").trim(),
+            name: String(item.name || "").trim(),
+            category: String(item.category || "other").trim().toLowerCase(),
+            regularPrice: reg,
+            sellPrice: (sell !== null && !isNaN(sell) && sell > 0) ? sell : null,
+            price: (sell !== null && !isNaN(sell) && sell > 0 && sell < reg) ? sell : reg,
+            mrp: reg,
+            images: imgs,
+            image: imgs[0],
+            deal: String(item.deal).toUpperCase() === "TRUE",
+            best: String(item.bestseller).toUpperCase() === "TRUE"
+          });
         });
-      });
-      royalSheetLoaded = true;
+        royalSheetLoaded = true;
+      }
+    } catch (e) {
+      console.warn("Sheet load failed, using default catalog:", e);
     }
-  } catch (e) {
-    console.warn("Sheet load failed, using default catalog:", e);
-  }
-  return ROYAL_CATALOG;
+    return ROYAL_CATALOG;
+  })();
+  return royalSheetPromise;
 }
 
 const ROYAL_CATALOG = [

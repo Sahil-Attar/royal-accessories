@@ -415,9 +415,16 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("deals-grid").innerHTML = CATALOG.filter(p => p.deal).map(cardHTML).join("");
-      document.getElementById("bestsellers-grid").innerHTML = CATALOG.filter(p => p.best).map(cardHTML).join("");
-      renderAll();
+      const renderHomeSections = () => {
+        document.getElementById("deals-grid").innerHTML = ROYAL_CATALOG.filter(p => p.deal).map(cardHTML).join("");
+        document.getElementById("bestsellers-grid").innerHTML = ROYAL_CATALOG.filter(p => p.best).map(cardHTML).join("");
+        renderAll();
+      };
+
+      renderHomeSections();
+      if (typeof loadRoyalSheetProducts === "function") {
+        loadRoyalSheetProducts().then(renderHomeSections);
+      }
 
       document.getElementById("hero-prev").addEventListener("click", () => { showSlide(currentSlide - 1); startHeroAuto(); });
       document.getElementById("hero-next").addEventListener("click", () => { showSlide(currentSlide + 1); startHeroAuto(); });
