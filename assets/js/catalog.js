@@ -1,6 +1,52 @@
 // Shared Royal Accessories catalog & cart helpers for index, shop, and category pages
 const WA_NUMBER = "919096594568";
 
+// PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
+const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzsk-Xk76qFhJSkLvEgyKxDlV16DhWGzHNdLaiMaxXIIur0YDHvoh6aQh3RgeyxAqc/exec";
+
+function formatSheetImageUrl(url) {
+  if (!url || typeof url !== "string") return "assets/images/cat-covers.jpg";
+  const t = url.trim();
+  const m = t.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || t.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (m && m[1]) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
+  if (t.includes("dropbox.com")) return t.replace("dl=0", "raw=1").replace("www.dropbox.com", "dl.dropboxusercontent.com");
+  return t;
+}
+
+let royalSheetLoaded = false;
+async function loadRoyalSheetProducts() {
+  if (royalSheetLoaded || !SHEET_API_URL) return ROYAL_CATALOG;
+  try {
+    const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`);
+    const json = await res.json();
+    if (json.status === "success" && Array.isArray(json.data) && json.data.length > 0) {
+      ROYAL_CATALOG.length = 0;
+      json.data.forEach(item => {
+        if (String(item.inStock).toLowerCase() === "false") return;
+        const reg = Number(item.regularPrice) || 0;
+        const sell = item.sellPrice !== "" && item.sellPrice != null ? Number(item.sellPrice) : null;
+        ROYAL_CATALOG.push({
+          id: String(item.id || "").trim(),
+          brand: String(item.brand || "").trim(),
+          name: String(item.name || "").trim(),
+          category: String(item.category || "other").trim().toLowerCase(),
+          regularPrice: reg,
+          sellPrice: (sell !== null && !isNaN(sell) && sell > 0) ? sell : null,
+          price: (sell !== null && !isNaN(sell) && sell > 0 && sell < reg) ? sell : reg,
+          mrp: reg,
+          image: formatSheetImageUrl(item.imageUrl),
+          deal: String(item.deal).toUpperCase() === "TRUE",
+          best: String(item.bestseller).toUpperCase() === "TRUE"
+        });
+      });
+      royalSheetLoaded = true;
+    }
+  } catch (e) {
+    console.warn("Sheet load failed, using default catalog:", e);
+  }
+  return ROYAL_CATALOG;
+}
+
 const ROYAL_CATALOG = [
   { id: "p1", brand: "SPIGEN", name: "Spigen Ultra Hybrid Clear Case — iPhone 15", category: "covers", price: 1299, mrp: 2499, discount: "48% OFF", image: "assets/images/prod-clear-case.jpg", deal: false, best: true },
   { id: "p2", brand: "RINGKE", name: "Silicone Protective Case — Combo Pack", category: "covers", price: 899, mrp: 1699, discount: "47% OFF", image: "assets/images/cat-covers.jpg", deal: true, best: false },
@@ -208,6 +254,7 @@ function initRoyalCategoryPage(defaultCat) {
 
   window.addEventListener("resize", render);
   render();
+  loadRoyalSheetProducts().then(render);
   if (typeof updateCartCount === "function") updateCartCount();
   if (typeof updateCopyrightYear === "function") updateCopyrightYear();
 }
