@@ -86,6 +86,12 @@ function initRoyalCategoryPage(defaultCat) {
   const searchEl = document.getElementById("rm-search-input");
   let activeCat = defaultCat || "all";
 
+  const params = new URLSearchParams(window.location.search);
+  const urlSearch = params.get("search");
+  if (urlSearch && searchEl) {
+    searchEl.value = urlSearch;
+  }
+
   function render() {
     const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
     const list = ROYAL_CATALOG.filter(p => {
@@ -106,3 +112,88 @@ function initRoyalCategoryPage(defaultCat) {
   if (typeof updateCartCount === "function") updateCartCount();
   if (typeof updateCopyrightYear === "function") updateCopyrightYear();
 }
+
+const ROYAL_CAT_PAGE_MAP = {
+  covers: "covers.html",
+  earbuds: "earbuds.html",
+  earbands: "earbands.html",
+  watches: "watches.html",
+  chargers: "chargers.html",
+  other: "other-tech.html"
+};
+
+function initHeaderSearchSuggestions() {
+  const input = document.getElementById("rm-search-input");
+  if (!input || input.dataset.searchBound === "1") return;
+  input.dataset.searchBound = "1";
+
+  const wrap = input.closest(".rm-search-wrap");
+  if (!wrap) return;
+
+  let dropdown = wrap.querySelector(".rm-search-dropdown");
+  if (!dropdown) {
+    dropdown = document.createElement("div");
+    dropdown.className = "rm-search-dropdown";
+    wrap.appendChild(dropdown);
+  }
+
+  function renderSuggestions() {
+    const q = input.value.trim().toLowerCase();
+    if (!q) {
+      dropdown.classList.remove("open");
+      dropdown.innerHTML = "";
+      return;
+    }
+
+    const matches = ROYAL_CATALOG.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q)
+    );
+
+    if (matches.length === 0) {
+      dropdown.innerHTML = `<div class="rm-search-empty">No products found for "<strong>${input.value.trim().replace(/</g, "&lt;")}</strong>"</div>`;
+      dropdown.classList.add("open");
+      return;
+    }
+
+    const itemsHTML = matches.slice(0, 6).map(p => {
+      const catPage = ROYAL_CAT_PAGE_MAP[p.category] || "shop.html";
+      return `
+        <a href="${catPage}?search=${encodeURIComponent(p.name)}" class="rm-search-item">
+          <img src="${p.image}" alt="${p.name}" />
+          <div class="rm-search-item-info">
+            <div class="rm-search-item-name">${p.name}</div>
+            <div class="rm-search-item-meta">${p.brand} &middot; ${p.category}</div>
+          </div>
+          <div class="rm-search-item-price">&#8377;${p.price.toLocaleString("en-IN")}</div>
+        </a>`;
+    }).join("");
+
+    const viewAllHTML = `<a href="shop.html?search=${encodeURIComponent(input.value.trim())}" class="rm-search-all-link">View all ${matches.length} result${matches.length === 1 ? "" : "s"} &rarr;</a>`;
+    dropdown.innerHTML = itemsHTML + viewAllHTML;
+    dropdown.classList.add("open");
+  }
+
+  input.addEventListener("input", renderSuggestions);
+  input.addEventListener("focus", renderSuggestions);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const q = input.value.trim();
+      if (q) {
+        e.preventDefault();
+        window.location.href = `shop.html?search=${encodeURIComponent(q)}`;
+      }
+    } else if (e.key === "Escape") {
+      dropdown.classList.remove("open");
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!wrap.contains(e.target)) {
+      dropdown.classList.remove("open");
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initHeaderSearchSuggestions);
