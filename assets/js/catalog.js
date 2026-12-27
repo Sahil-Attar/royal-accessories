@@ -93,6 +93,7 @@ async function loadRoyalSheetProducts() {
             mrp: reg,
             images: imgs,
             image: imgs[0],
+            description: String(item.description || "").trim(),
             deal: isSheetFlagTrue(item.deal),
             best: isSheetFlagTrue(item.bestseller)
           });

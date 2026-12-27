@@ -86,6 +86,7 @@ function doGet(e) {
 
         const regVal = r[idx("regular_price")];
         const sellVal = r[idx("sell_price")];
+        const descIdx = idx("description");
 
         data.push({
           id: String(r[idx("id")] || ("p" + i)).trim(),
@@ -95,6 +96,7 @@ function doGet(e) {
           regularPrice: regVal !== "" && regVal != null ? Number(regVal) : 0,
           sellPrice: sellVal !== "" && sellVal != null ? Number(sellVal) : "",
           imageUrl: String(r[idx("image_url")] || "").trim(),
+          description: descIdx >= 0 ? String(r[descIdx] || "").trim() : "",
           deal: toBool(r[idx("deal")]),
           bestseller: toBool(r[idx("bestseller")]),
           inStock: toBool(r[idx("in_stock")])
