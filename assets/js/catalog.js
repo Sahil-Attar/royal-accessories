@@ -28,6 +28,27 @@ function isSheetFlagTrue(val) {
 
 let royalSheetLoaded = false;
 let royalSheetPromise = null;
+const ROYAL_SLIDES = [];
+
+function escapeSlideHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function buildSlideTitleHtml(slide) {
+  const parts = [];
+  if (slide.titleTop) parts.push(escapeSlideHtml(slide.titleTop));
+  if (slide.highlightText) {
+    parts.push(`<span class="rm-accent-text">${escapeSlideHtml(slide.highlightText)}</span>`);
+  }
+  if (slide.titleBottom) parts.push(escapeSlideHtml(slide.titleBottom));
+  return parts.join("<br>");
+}
+
 async function loadRoyalSheetProducts() {
   if (royalSheetLoaded || !SHEET_API_URL) return ROYAL_CATALOG;
   if (royalSheetPromise) return royalSheetPromise;
@@ -57,6 +78,27 @@ async function loadRoyalSheetProducts() {
             best: isSheetFlagTrue(item.bestseller)
           });
         });
+
+        if (Array.isArray(json.slides)) {
+          ROYAL_SLIDES.length = 0;
+          json.slides
+            .filter(s => s.active === undefined || s.active === "" || isSheetFlagTrue(s.active))
+            .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0))
+            .forEach(s => {
+              const titleHtml = buildSlideTitleHtml(s);
+              const image = s.imageUrl ? formatSheetImageUrl(s.imageUrl) : "assets/images/hero-smartwatch.jpg";
+              ROYAL_SLIDES.push({
+                id: String(s.id || "").trim(),
+                eyebrow: String(s.eyebrow || "").trim(),
+                title: titleHtml,
+                buttonText: String(s.buttonText || "Buy Now").trim(),
+                link: String(s.buyLink || "#").trim(),
+                image: image,
+                alt: String(s.altText || s.eyebrow || "Hero Banner").trim()
+              });
+            });
+        }
+
         royalSheetLoaded = true;
       }
     } catch (e) {

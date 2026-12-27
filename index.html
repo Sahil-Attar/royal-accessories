@@ -311,6 +311,7 @@
       {
         eyebrow: "SMARTWATCH DAYS",
         title: 'AMOLED watches<br>from <span class="rm-accent-text">&#8377;1,899</span><br>this week',
+        buttonText: "Buy Now",
         image: "assets/images/hero-smartwatch.jpg",
         alt: "AMOLED Smart Watch",
         link: "watches.html"
@@ -318,6 +319,7 @@
       {
         eyebrow: "WIRELESS AUDIO",
         title: 'TWS Earbuds<br>starting <span class="rm-accent-text">&#8377;1,299</span><br>with deep bass',
+        buttonText: "Buy Now",
         image: "assets/images/cat-earbuds.jpg",
         alt: "Wireless TWS Earbuds",
         link: "earbuds.html"
@@ -325,6 +327,7 @@
       {
         eyebrow: "FAST CHARGING",
         title: '65W GaN Chargers<br>from <span class="rm-accent-text">&#8377;1,099</span><br>safe &amp; rapid',
+        buttonText: "Buy Now",
         image: "assets/images/cat-chargers.jpg",
         alt: "Fast GaN Charger",
         link: "chargers.html"
@@ -341,8 +344,48 @@
     let heroTimer = null;
     let isSliding = false;
 
+    function applySlideContent(s) {
+      const eyebrow = document.getElementById("hero-eyebrow");
+      const title = document.getElementById("hero-title");
+      const cta = document.getElementById("hero-cta");
+      const ctaLabel = cta ? cta.querySelector("span") : null;
+      const img = document.getElementById("hero-image");
+
+      if (eyebrow) eyebrow.textContent = s.eyebrow || "";
+      if (title) title.innerHTML = s.title || "";
+      if (cta) cta.href = s.link || "#";
+      if (ctaLabel) ctaLabel.textContent = s.buttonText || "Buy Now";
+      if (img) {
+        img.src = s.image;
+        img.alt = s.alt || s.eyebrow || "Hero Banner";
+      }
+    }
+
+    function renderHeroDots() {
+      const dotsWrap = document.getElementById("hero-dots");
+      if (!dotsWrap) return;
+      dotsWrap.innerHTML = HERO_SLIDES.map((_, idx) =>
+        `<button type="button" class="rm-hero-dot${idx === currentSlide ? " active" : ""}" data-slide="${idx}" aria-label="Slide ${idx + 1}"></button>`
+      ).join("");
+      dotsWrap.querySelectorAll(".rm-hero-dot").forEach(d => {
+        d.addEventListener("click", () => {
+          showSlide(Number(d.dataset.slide));
+          startHeroAuto();
+        });
+      });
+    }
+
+    function restartHeroProgress() {
+      const bar = document.getElementById("hero-progress-bar");
+      if (bar) {
+        bar.style.animation = "none";
+        void bar.offsetWidth;
+        bar.style.animation = "";
+      }
+    }
+
     function showSlide(i) {
-      if (isSliding) return;
+      if (isSliding || HERO_SLIDES.length === 0) return;
       const nextIndex = (i + HERO_SLIDES.length) % HERO_SLIDES.length;
       if (nextIndex === currentSlide) return;
 
@@ -361,21 +404,12 @@
       document.querySelectorAll(".rm-hero-dot").forEach((d, idx) => d.classList.toggle("active", idx === currentSlide));
 
       setTimeout(() => {
-        eyebrow.textContent = s.eyebrow;
-        title.innerHTML = s.title;
-        if (cta) cta.href = s.link;
-        img.src = s.image;
-        img.alt = s.alt;
+        applySlideContent(s);
         eyebrow.classList.remove("is-switching");
         title.classList.remove("is-switching");
         if (cta) cta.classList.remove("is-switching");
         img.classList.remove("is-switching");
-        const bar = document.getElementById("hero-progress-bar");
-        if (bar) {
-          bar.style.animation = "none";
-          void bar.offsetWidth;
-          bar.style.animation = "";
-        }
+        restartHeroProgress();
         isSliding = false;
       }, 360);
     }
@@ -426,12 +460,24 @@
 
       renderHomeSections();
       if (typeof loadRoyalSheetProducts === "function") {
-        loadRoyalSheetProducts().then(renderHomeSections);
+        loadRoyalSheetProducts().then(() => {
+          renderHomeSections();
+          if (typeof ROYAL_SLIDES !== "undefined" && ROYAL_SLIDES.length > 0) {
+            HERO_SLIDES.length = 0;
+            ROYAL_SLIDES.forEach(s => HERO_SLIDES.push(s));
+            currentSlide = 0;
+            isSliding = false;
+            applySlideContent(HERO_SLIDES[0]);
+            renderHeroDots();
+            restartHeroProgress();
+            startHeroAuto();
+          }
+        });
       }
 
       document.getElementById("hero-prev").addEventListener("click", () => { showSlide(currentSlide - 1); startHeroAuto(); });
       document.getElementById("hero-next").addEventListener("click", () => { showSlide(currentSlide + 1); startHeroAuto(); });
-      document.querySelectorAll(".rm-hero-dot").forEach(d => d.addEventListener("click", () => { showSlide(Number(d.dataset.slide)); startHeroAuto(); }));
+      renderHeroDots();
 
       const heroCard = document.querySelector(".rm-hero-card");
       if (heroCard) {
