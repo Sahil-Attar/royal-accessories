@@ -386,6 +386,8 @@ a {
   display: grid;
   grid-template-columns: 1fr 500px;
   gap: 0;
+  padding-right: max(44px, calc((100vw - 1240px) / 2 + 20px));
+  box-sizing: border-box;
   overflow: hidden;
   height: 500px;
   min-height: 500px;
@@ -1145,6 +1147,7 @@ a {
 @media (max-width: 1024px) {
   .rm-hero-card {
     grid-template-columns: 1fr 400px;
+    padding-right: 28px;
     height: 400px;
     min-height: 400px;
   }
@@ -1201,6 +1204,7 @@ a {
   }
   .rm-hero-card {
     grid-template-columns: 1fr;
+    padding-right: 0;
     height: auto;
     min-height: 0;
   }
