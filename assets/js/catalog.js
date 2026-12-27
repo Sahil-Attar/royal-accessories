@@ -27,8 +27,27 @@ function isSheetFlagTrue(val) {
 }
 
 let royalSheetLoaded = false;
+let royalSheetSettled = false;
 let royalSheetPromise = null;
 const ROYAL_SLIDES = [];
+
+function royalSkeletonCardHTML() {
+  return `
+    <div class="rm-skel-card" aria-hidden="true">
+      <div class="rm-skel rm-skel-img"></div>
+      <div class="rm-skel-body">
+        <div class="rm-skel rm-skel-line rm-skel-brand"></div>
+        <div class="rm-skel rm-skel-line rm-skel-title-1"></div>
+        <div class="rm-skel rm-skel-line rm-skel-title-2"></div>
+        <div class="rm-skel rm-skel-line rm-skel-price"></div>
+        <div class="rm-skel rm-skel-btn"></div>
+      </div>
+    </div>`;
+}
+
+function royalSkeletonGridHTML(count = 4) {
+  return Array.from({ length: count }, royalSkeletonCardHTML).join("");
+}
 
 function escapeSlideHtml(str) {
   return String(str || "")
@@ -103,6 +122,8 @@ async function loadRoyalSheetProducts() {
       }
     } catch (e) {
       console.warn("Sheet load failed, using default catalog:", e);
+    } finally {
+      royalSheetSettled = true;
     }
     return ROYAL_CATALOG;
   })();
@@ -242,6 +263,14 @@ function initRoyalCategoryPage(defaultCat) {
   }
 
   function render() {
+    if (!royalSheetSettled) {
+      if (countEl) countEl.textContent = "Loading...";
+      if (grid) grid.innerHTML = royalSkeletonGridHTML(isMobileView() ? 6 : 8);
+      if (pagerDesktop) pagerDesktop.innerHTML = "";
+      if (loadMoreMobile) loadMoreMobile.innerHTML = "";
+      return;
+    }
+
     const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
     const list = ROYAL_CATALOG.filter(p => {
       const mCat = activeCat === "all" || p.category === activeCat;

@@ -62,8 +62,15 @@
          HERO CAROUSEL CARD (Full Width)
          ========================================== -->
     <section class="rm-hero-section">
-      <div class="rm-hero-card">
+      <div class="rm-hero-card is-loading" id="hero-card">
           <div class="rm-hero-left">
+            <div class="rm-skel rm-hero-skel-eyebrow" aria-hidden="true"></div>
+            <div class="rm-hero-skel-title" aria-hidden="true">
+              <div class="rm-skel" style="width:92%;"></div>
+              <div class="rm-skel" style="width:76%;"></div>
+              <div class="rm-skel" style="width:52%;"></div>
+            </div>
+            <div class="rm-skel rm-hero-skel-cta" aria-hidden="true"></div>
             <div id="hero-eyebrow" class="rm-hero-eyebrow">SMARTWATCH DAYS</div>
             <h1 id="hero-title" class="rm-hero-title">AMOLED watches<br>from <span class="rm-accent-text">&#8377;1,899</span><br>this week</h1>
             <a id="hero-cta" href="watches.html" class="rm-hero-cta-btn">
@@ -83,6 +90,7 @@
           </div>
 
           <div class="rm-hero-right">
+            <div class="rm-skel rm-hero-skel-img" aria-hidden="true"></div>
             <img id="hero-image" src="assets/images/hero-smartwatch.jpg" alt="AMOLED Smart Watch" />
             <div class="rm-hero-dots" id="hero-dots">
               <button type="button" class="rm-hero-dot active" data-slide="0" aria-label="Slide 1"></button>
@@ -449,6 +457,18 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      const heroCard = document.getElementById("hero-card") || document.querySelector(".rm-hero-card");
+
+      const showHomeSkeletons = () => {
+        if (heroCard) heroCard.classList.add("is-loading");
+        const skel = (n) => (typeof royalSkeletonGridHTML === "function") ? royalSkeletonGridHTML(n) : "";
+        document.getElementById("deals-grid").innerHTML = skel(4);
+        document.getElementById("bestsellers-grid").innerHTML = skel(5);
+        document.getElementById("all-products-grid").innerHTML = skel(8);
+        const countEl = document.getElementById("all-count");
+        if (countEl) countEl.textContent = "Loading...";
+      };
+
       const renderHomeSections = () => {
         const deals = ROYAL_CATALOG.filter(p => p.deal);
         const bests = ROYAL_CATALOG.filter(p => p.best);
@@ -458,33 +478,39 @@
         renderAll();
       };
 
-      renderHomeSections();
-      if (typeof loadRoyalSheetProducts === "function") {
-        loadRoyalSheetProducts().then(() => {
-          renderHomeSections();
-          if (typeof ROYAL_SLIDES !== "undefined" && ROYAL_SLIDES.length > 0) {
-            HERO_SLIDES.length = 0;
-            ROYAL_SLIDES.forEach(s => HERO_SLIDES.push(s));
-            currentSlide = 0;
-            isSliding = false;
-            applySlideContent(HERO_SLIDES[0]);
-            renderHeroDots();
-            restartHeroProgress();
-            startHeroAuto();
-          }
-        });
-      }
+      const revealHero = () => {
+        if (typeof ROYAL_SLIDES !== "undefined" && ROYAL_SLIDES.length > 0) {
+          HERO_SLIDES.length = 0;
+          ROYAL_SLIDES.forEach(s => HERO_SLIDES.push(s));
+        }
+        currentSlide = 0;
+        isSliding = false;
+        applySlideContent(HERO_SLIDES[0]);
+        renderHeroDots();
+        if (heroCard) heroCard.classList.remove("is-loading");
+        restartHeroProgress();
+        startHeroAuto();
+      };
 
       document.getElementById("hero-prev").addEventListener("click", () => { showSlide(currentSlide - 1); startHeroAuto(); });
       document.getElementById("hero-next").addEventListener("click", () => { showSlide(currentSlide + 1); startHeroAuto(); });
       renderHeroDots();
 
-      const heroCard = document.querySelector(".rm-hero-card");
       if (heroCard) {
         heroCard.addEventListener("mouseenter", stopHeroAuto);
         heroCard.addEventListener("mouseleave", startHeroAuto);
       }
-      startHeroAuto();
+
+      if (typeof loadRoyalSheetProducts === "function" && !royalSheetSettled) {
+        showHomeSkeletons();
+        loadRoyalSheetProducts().then(() => {
+          renderHomeSections();
+          revealHero();
+        });
+      } else {
+        renderHomeSections();
+        revealHero();
+      }
 
       document.querySelectorAll(".rm-pill").forEach(btn => {
         btn.addEventListener("click", () => {
