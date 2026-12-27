@@ -172,6 +172,10 @@ function addRoyalToCart(productId, btn) {
   localStorage.setItem(key, JSON.stringify(cart));
   if (typeof updateCartCount === "function") updateCartCount();
 
+  const updatedItem = cart.find(i => i.cartItemId === cartItemId || i.id === p.id);
+  const itemQty = updatedItem ? updatedItem.quantity : 1;
+  const itemPrice = getRoyalActivePrice(p);
+
   if (btn) {
     const orig = btn.innerHTML;
     btn.innerHTML = "<span>Added to Cart &#10003;</span>";
@@ -184,7 +188,76 @@ function addRoyalToCart(productId, btn) {
       btn.style.color = "";
       btn.disabled = false;
     }, 1100);
+
+    showRoyalCartPopup(p, itemQty, itemPrice);
   }
+}
+
+function closeRoyalCartPopup() {
+  const modal = document.getElementById("rm-cart-popup");
+  if (!modal) return;
+  modal.classList.remove("is-open");
+  document.body.classList.remove("rm-modal-open");
+}
+
+function showRoyalCartPopup(product, qty, unitPrice) {
+  let modal = document.getElementById("rm-cart-popup");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "rm-cart-popup";
+    modal.className = "rm-cart-modal-backdrop";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "rm-cart-modal-heading");
+    modal.innerHTML = `
+      <div class="rm-cart-modal">
+        <div class="rm-cart-modal-head">
+          <div class="rm-cart-modal-status" id="rm-cart-modal-heading">
+            <span class="rm-cart-check" aria-hidden="true">&#10003;</span>
+            <span>Added to Cart</span>
+          </div>
+          <button type="button" class="rm-cart-modal-close" aria-label="Close popup">&times;</button>
+        </div>
+        <div class="rm-cart-modal-body">
+          <img id="rm-cart-modal-img" class="rm-cart-modal-img" src="" alt="" />
+          <div class="rm-cart-modal-info">
+            <div id="rm-cart-modal-name" class="rm-cart-modal-name"></div>
+            <div class="rm-cart-modal-meta">
+              <span id="rm-cart-modal-qty" class="rm-cart-modal-qty"></span>
+              <span id="rm-cart-modal-price" class="rm-cart-modal-price"></span>
+            </div>
+          </div>
+        </div>
+        <div class="rm-cart-modal-actions">
+          <button type="button" class="rm-cart-btn-continue" id="rm-cart-continue-btn">Continue Shopping</button>
+          <a href="cart.html" class="rm-cart-btn-view">View Cart</a>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeRoyalCartPopup();
+    });
+    modal.querySelector(".rm-cart-modal-close").addEventListener("click", closeRoyalCartPopup);
+    modal.querySelector("#rm-cart-continue-btn").addEventListener("click", closeRoyalCartPopup);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        closeRoyalCartPopup();
+      }
+    });
+  }
+
+  const imgEl = modal.querySelector("#rm-cart-modal-img");
+  imgEl.src = product.image || "assets/images/cat-covers.jpg";
+  imgEl.alt = product.name || "Product";
+  modal.querySelector("#rm-cart-modal-name").textContent = product.name || "";
+  modal.querySelector("#rm-cart-modal-qty").textContent = `Qty: ${qty}`;
+  modal.querySelector("#rm-cart-modal-price").textContent = `₹${(Number(unitPrice) || 0).toLocaleString("en-IN")}`;
+
+  document.body.classList.add("rm-modal-open");
+  // Trigger reflow so the transition animates smoothly on repeated opens
+  void modal.offsetWidth;
+  modal.classList.add("is-open");
 }
 
 function getRoyalPriceHTML(p, nowClass, mrpClass) {
