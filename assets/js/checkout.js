@@ -527,7 +527,7 @@ async function placeOrder(event) {
                 },
                 body: JSON.stringify({
                     orderId: orderData.orderId,
-                    customerName: orderData.customerName,
+                    customerName: orderData.customer || fullName,
                     phone: orderData.phone,
                     email: orderData.email,
                     address: orderData.address,
