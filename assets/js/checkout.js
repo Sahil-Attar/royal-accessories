@@ -371,9 +371,9 @@ async function placeOrder(event) {
         phoneInput.classList.add("is-valid");
     }
 
-    // 3. Email validation: strictly required
+    // 3. Email validation: optional (validate format only if provided)
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRaw || !emailRegex.test(emailRaw)) {
+    if (emailRaw && !emailRegex.test(emailRaw)) {
         if (emailInput) {
             emailInput.classList.add("is-invalid");
             emailInput.classList.remove("is-valid");
@@ -381,7 +381,11 @@ async function placeOrder(event) {
         hasErrors = true;
     } else if (emailInput) {
         emailInput.classList.remove("is-invalid");
-        emailInput.classList.add("is-valid");
+        if (emailRaw) {
+            emailInput.classList.add("is-valid");
+        } else {
+            emailInput.classList.remove("is-valid");
+        }
     }
 
     // 4. Street Address validation
@@ -651,13 +655,17 @@ document.addEventListener("DOMContentLoaded", async () => {
             });
         }
 
-        // Real-time and blur email validation (Required field)
+        // Real-time and blur email validation (Optional field)
         const emailInput = document.getElementById("email");
         if (emailInput) {
             const validateEmail = () => {
                 const val = emailInput.value.trim();
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (val && emailRegex.test(val)) {
+                if (!val) {
+                    emailInput.classList.remove("is-invalid");
+                    emailInput.classList.remove("is-valid");
+                    return true;
+                } else if (emailRegex.test(val)) {
                     emailInput.classList.remove("is-invalid");
                     emailInput.classList.add("is-valid");
                     return true;
@@ -671,7 +679,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             emailInput.addEventListener("input", () => {
                 const val = emailInput.value.trim();
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (emailRegex.test(val)) {
+                if (!val) {
+                    emailInput.classList.remove("is-invalid");
+                    emailInput.classList.remove("is-valid");
+                } else if (emailRegex.test(val)) {
                     emailInput.classList.remove("is-invalid");
                     emailInput.classList.add("is-valid");
                 }
